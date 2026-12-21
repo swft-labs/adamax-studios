@@ -27,7 +27,8 @@
   <link rel="preload" href="assets/fonts/krona-one-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 
-  <link rel="preconnect" href="https://my.roasform.com" crossorigin />
+  <link rel="preconnect" href="https://api.leadconnectorhq.com" />
+  <link rel="preconnect" href="https://link.msgsndr.com" />
 
   <style>
     @font-face {
@@ -434,6 +435,13 @@
       border-radius: var(--r-card);
       background: var(--surface);
     }
+
+    /* GoHighLevel calendar: form_embed.js keeps the iframe out of the layout until the
+       widget is ready, then resizes it. Reserve the settled height on the panel so the
+       page doesn't jump: side-by-side (~787px) from ~1080px wide, stacked (~1,800px) below. */
+    .calendar-panel { position: relative; min-height: 1800px; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+    @media (min-width: 1080px) { .calendar-panel { min-height: 790px; } }
+    .calendar-panel iframe { display: block; }
 
     .form-panel {
       border: 1px solid var(--hairline);
@@ -890,14 +898,12 @@
 
         </div>
 
-        <!-- Qualification form (id="qualify" is the target of every "See if my practice qualifies" button) -->
+        <!-- Booking calendar (GoHighLevel, calendar XDfbRsdGvqIMZ6dmHaIG). id="qualify" is the
+             target of every "See if my practice qualifies" button. form_embed.js sizes the iframe. -->
         <div class="hero-form" id="qualify">
-          <!-- ROASForm (form ID 924236-f7060d-0db987) -->
-          <div class="form-panel">
-            <div id="roasform-924236-f7060d-0db987" style="width: 100%; height: 600px"></div>
-            <script>
-            (function(w,d,o){w.ROASForm=w.ROASForm||{q:[]};w.ROASForm.q.push(o);if(!w.ROASForm._l){w.ROASForm._l=1;var s=d.createElement('script');s.src='https://my.roasform.com/roasform-embed.js';s.async=true;d.head.appendChild(s)}})(window,document,{formId:'924236-f7060d-0db987',mode:'inline',inheritBackground:false,fullScreen:true,minHeight:'600px',container:'#roasform-924236-f7060d-0db987'});
-            </script>
+          <div class="form-panel calendar-panel">
+            <iframe src="https://api.leadconnectorhq.com/widget/booking/XDfbRsdGvqIMZ6dmHaIG" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="lYKSc9pFDFqISGpZIWDS_1797890965648" title="Book your viral audit call"></iframe>
+            <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
           </div>
         </div>
       </div>
@@ -1048,7 +1054,7 @@
           </details>
           <details>
             <summary>How do I know this will work for me?</summary>
-            <p class="lines"><span class="ln">Complete the qualification above.</span><span class="ln">We review your practice on a 45-minute call.</span><span class="ln">You leave with a 30-day plan either way.</span></p>
+            <p class="lines"><span class="ln">Book a time in the calendar above.</span><span class="ln">We review your practice on a 45-minute call.</span><span class="ln">You leave with a 30-day plan either way.</span></p>
           </details>
           <details>
             <summary>How does the guarantee work?</summary>
@@ -1060,7 +1066,7 @@
           </details>
           <details>
             <summary>What do I need to do next?</summary>
-            <p class="lines"><span class="ln">Complete the qualification above.</span><span class="ln">Approved practices schedule with our team.</span><span class="ln"><a href="#qualify" data-scroll-to="qualify">Go to the qualification</a></span></p>
+            <p class="lines"><span class="ln">Pick a time in the calendar above.</span><span class="ln">It&rsquo;s a 45-minute call with our team.</span><span class="ln"><a href="#qualify" data-scroll-to="qualify">Go to the calendar</a></span></p>
           </details>
         </div>
       </div>
