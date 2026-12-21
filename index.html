@@ -479,8 +479,6 @@
 
     .story-sub { margin-top: var(--s3); max-width: 60ch; font-size: 16px; line-height: 1.6; color: var(--ink-muted); }
 
-    .ba-note { margin-top: var(--s3); font-size: 12px; line-height: 16px; color: var(--sky); }
-    .story-copy[hidden] { display: none; }
 
     /* Vertical (9:16) Wistia video. The player is pinned inside a fixed-ratio box so
        Wistia's own layout pass while it initialises can't shift the page. */
@@ -960,24 +958,13 @@
         <div class="stories" id="stories">
           <article class="story">
             <div>
-              <!-- UNCONFIRMED copy: preview-only (see script). Live shows the verified block below until figures are confirmed. -->
-              <div class="story-copy" data-placeholder hidden>
+              <div class="story-copy">
                 <h3>Stuck at 6,000 followers. <em>Now 30 to 50 new patients a week.</em></h3>
                 <p class="story-sub">Ads and collaborations weren&rsquo;t moving her business. Her content now books patients every single week and drives tens of thousands a month in new revenue.</p>
                 <ul class="chips">
                   <li><strong>30-50+</strong> new patients a week</li>
                   <li><strong>Tens of thousands</strong> a month in new revenue</li>
                   <li><strong>36M+</strong> views</li>
-                </ul>
-                <p class="ba-note">Unconfirmed figures, preview only</p>
-              </div>
-              <div class="story-copy" data-verified>
-                <h3>Stalled at 6,000 followers. <em>Now the discovery calls come to her.</em></h3>
-                <p class="story-sub">Sleep health educator Julie couldn&rsquo;t buy reach with ads and collaborations. Today her business development has grown exponentially, and prospects book discovery calls straight from her content.</p>
-                <ul class="chips">
-                  <li><strong>Inbound</strong> discovery calls, weekly</li>
-                  <li><strong>22,000+</strong> followers, all organic</li>
-                  <li><strong>36M+</strong> views along the way</li>
                 </ul>
               </div>
             </div>
@@ -988,24 +975,13 @@
 
           <article class="story">
             <div>
-              <!-- UNCONFIRMED copy: preview-only (see script). Live shows the verified block below until figures are confirmed. -->
-              <div class="story-copy" data-placeholder hidden>
+              <div class="story-copy">
                 <h3>Two videos posted. <em>30-50 new patients a week.</em></h3>
                 <p class="story-sub">He was stuck at 200 to 300 views per post. His first video with us pulled 2M+, and patients started booking before video three even went live.</p>
                 <ul class="chips">
                   <li><strong>30-50+</strong> new patients a week</li>
                   <li><strong>$100Ks</strong> a month in new revenue</li>
                   <li><strong>2M+</strong> views on video one</li>
-                </ul>
-                <p class="ba-note">Unconfirmed figures, preview only</p>
-              </div>
-              <div class="story-copy" data-verified>
-                <h3>Two videos published. <em>Inbound conversations within days.</em></h3>
-                <p class="story-sub">Rohit was stuck at 200 to 300 views per post. His very first video with us pulled over 2 million, and the inbound conversations started before he&rsquo;d even posted a third.</p>
-                <ul class="chips">
-                  <li><strong>Inbound</strong> conversations in days</li>
-                  <li><strong>2M+</strong> views on video one</li>
-                  <li><strong>2</strong> videos published</li>
                 </ul>
               </div>
             </div>
@@ -1016,24 +992,13 @@
 
           <article class="story">
             <div>
-              <!-- UNCONFIRMED copy: preview-only (see script). Live shows the verified block below until figures are confirmed. -->
-              <div class="story-copy" data-placeholder hidden>
+              <div class="story-copy">
                 <h3>From 800 views to <em>$100Ks a month in new revenue.</em></h3>
                 <p class="story-sub">Her coaching business was getting 800 views a post. Now 12M views a month brings in 30-50+ new patients a week and six figures in monthly revenue.</p>
                 <ul class="chips">
                   <li><strong>30-50+</strong> new patients a week</li>
                   <li><strong>Six figures</strong> a month in revenue</li>
                   <li><strong>12M</strong> views a month</li>
-                </ul>
-                <p class="ba-note">Unconfirmed figures, preview only</p>
-              </div>
-              <div class="story-copy" data-verified>
-                <h3>From 800 views to <em>brand deals with TikTok, Amazon and Sony.</em></h3>
-                <p class="story-sub">Mahreen&rsquo;s coaching business and podcast were getting 800 views a post. Now she pulls 12 million views a month, and the platforms themselves came calling.</p>
-                <ul class="chips">
-                  <li>Brand deals with <strong>TikTok, Amazon and Sony</strong></li>
-                  <li><strong>12M</strong> views a month</li>
-                  <li><strong>350K+</strong> followers</li>
                 </ul>
               </div>
             </div>
@@ -1435,14 +1400,6 @@
       document.getElementById('carousel').classList.add('is-open');
       reachMore.setAttribute('aria-expanded', 'true');
     });
-
-    /* ── Unconfirmed case-study copy: visible only on previews and local copies ── */
-    var host = location.hostname;
-    var isPreview = host === 'localhost' || host === '127.0.0.1' || host.indexOf('-git-') !== -1 || /[?&]placeholders=1/.test(location.search);
-    if (isPreview) {
-      document.querySelectorAll('[data-placeholder]').forEach(function (el) { el.hidden = false; });
-      document.querySelectorAll('[data-verified]').forEach(function (el) { el.hidden = true; });
-    }
 
     /* ── Client videos: load Wistia only when the row nears the viewport ── */
     var stories = document.getElementById('stories');
