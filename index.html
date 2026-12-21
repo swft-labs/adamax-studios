@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adamax Studios — Viral Audit</title>
-  <meta name="description" content="Done-for-you organic content for doctors. 3M+ real views in 30 days, or every dollar back. Book a 45-minute strategy call and leave with your 30-day plan either way." />
+  <meta name="description" content="We make you the most known doctor in your city. Done-for-you organic content, backed by 3M+ real views in 30 days or every dollar back." />
   <meta name="theme-color" content="#000000" />
 
   <!-- Social sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Adamax Studios" />
-  <meta property="og:title" content="Done-for-you organic content. 3M+ real views in 30 days, or every dollar back." />
+  <meta property="og:title" content="We make you the most known doctor in your city." />
   <meta property="og:description" content="The content system behind 1,200+ doctors and 9B+ organic views." />
   <meta property="og:url" content="https://viral.adamaxstudios.com/" />
   <meta property="og:image" content="https://viral.adamaxstudios.com/assets/og-image.png" />
@@ -172,20 +172,7 @@
     h1 .accent { color: var(--sky); }
 
     /* First sentence of the headline, set as a kicker line above the promise */
-    .h1-kicker {
-      display: block;
-      margin-bottom: 12px;
-      font-family: var(--text);
-      font-weight: 700;
-      font-size: 13px;
-      line-height: 18px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--sky);
-    }
-
-    .br-wide { display: none; }
-    @media (min-width: 768px) { .br-wide { display: inline; } }
+    .lead strong.accent { color: var(--sky); font-weight: 600; }
     .nowrap { white-space: nowrap; }
 
     h2 {
@@ -343,12 +330,70 @@
     /* ── Qualification form in the hero ── */
     .hero-form { margin-top: var(--s2); scroll-margin-top: var(--s3); }
 
+    .form-note {
+      max-width: 72ch;
+      margin: 0 auto var(--s3);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 20px;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    /* ── The Known Doctor System ── */
+    .steps { list-style: none; display: grid; gap: var(--s3); }
+    @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: var(--s4); } }
+
+    .step {
+      padding: var(--s4);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+    }
+
+    .step-num { display: block; font-family: var(--display); font-size: 14px; line-height: 20px; color: var(--sky); margin-bottom: var(--s3); }
+    .step h3 { font-weight: 700; font-size: 18px; line-height: 26px; color: var(--ink); margin-bottom: var(--s2); }
+    .step p { color: var(--ink-muted); }
+
+    .system-close { margin-top: var(--s5); max-width: 68ch; font-size: 17px; line-height: 28px; color: var(--ink-muted); }
+    .system-close strong { color: var(--ink); font-weight: 700; }
+
+    /* ── Doctor outcome stories ── */
+    .outcomes { display: grid; gap: var(--s4); margin-bottom: var(--s6); }
+
+    .outcome {
+      padding: var(--s4);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-panel);
+    }
+
+    @media (min-width: 760px) { .outcome { padding: var(--s5); } }
+
+    .outcome h3 { font-weight: 700; font-size: 20px; line-height: 28px; color: var(--ink); }
+    .outcome h3 em { font-style: normal; color: var(--sky); }
+    .outcome > p { margin-top: var(--s3); max-width: 70ch; color: var(--ink-muted); }
+
+    /* the lead story: lit top edge and a larger headline */
+    .outcome--feature { position: relative; overflow: hidden; }
+    .outcome--feature::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glow), transparent);
+    }
+    .outcome--feature h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(20px, 3vw, 28px); line-height: 1.2; }
+
+    .reach-label { margin-bottom: var(--s4); }
+
 
     /* Laptop: tighten so the headline and the top of the form fit on screen */
     @media (min-width: 768px) {
       .hero { padding: var(--s4) 0 var(--s6); }
       .hero-stack { max-width: 760px; }
-      .h1-kicker { margin-bottom: 8px; font-size: 12px; }
       .proof-tag { margin-bottom: var(--s3); }
       .hero h1 { font-size: 34px; margin-bottom: 12px; }
       .hero .lead { font-size: 15px; line-height: 24px; margin-bottom: var(--s3); max-width: 72ch; }
@@ -761,14 +806,15 @@
             <span>The content system behind 1,200+ doctors and 9B+ organic views.</span>
           </p>
 
-          <h1 class="reveal d2"><span class="h1-kicker">Done-for-you organic content.</span> <span class="accent nowrap">3M+ real views</span> in 30&nbsp;days,<br class="br-wide"> or every dollar back.</h1>
+          <h1 class="reveal d2">We make you the <span class="accent">most known doctor</span> in your city.</h1>
 
-          <p class="lead reveal d3">Complete the qualification below. Approved practices schedule directly with our team.</p>
+          <p class="lead reveal d3">Done-for-you organic content, engineered to make patients choose you over every telehealth clinic and pill mill in your area. Backed by <strong class="accent">3M+ real views in 30 days</strong>, or every dollar back.</p>
 
         </div>
 
         <!-- Qualification form (id="qualify" is the target of every "See if my practice qualifies" button) -->
         <div class="hero-form" id="qualify">
+          <p class="form-note">Complete the qualification below. Approved practices schedule directly with our team.</p>
           <!-- ROASForm (form ID 924236-f7060d-0db987) -->
           <div class="form-panel">
             <div id="roasform-924236-f7060d-0db987" style="width: 100%; height: 600px"></div>
@@ -780,7 +826,38 @@
       </div>
     </section>
 
-    <!-- Results carousel: one set of images, looped by the script below -->
+    <!-- Mechanism: the Known Doctor System -->
+    <section class="section" aria-labelledby="system-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="system-title">The Known Doctor System</h2>
+          <p class="lead">Patients don&rsquo;t go to the best doctor. They go to the doctor they trust. And trust is built by watching you explain their exact problem, every day, until you&rsquo;re the obvious choice. Here&rsquo;s the system in three moves.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">01</span>
+            <h3>Strategy built for your specialty</h3>
+            <p>We engineer your content strategy around your specialty, built from what&rsquo;s already performed across 1,200+ doctors.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3>We handle everything</h3>
+            <p>Scripting, filming, editing, captions, posting. You spend about 60 minutes a month on camera, that&rsquo;s it.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3>Every video compounds</h3>
+            <p>Each one adds another layer of trust, so by the time a viewer needs care, they&rsquo;re not searching for a doctor. They&rsquo;re calling you.</p>
+          </li>
+        </ol>
+
+        <p class="system-close">While you&rsquo;re building that trust, every telehealth clinic and pill mill in your market is running the same ads, with no face, no authority, and no leverage. <strong>You become the only doctor in your city they feel like they already know.</strong></p>
+      </div>
+    </section>
+
+    <!-- Doctor results: outcome stories first, then the follower-growth carousel -->
     <section class="section" aria-labelledby="results-title">
       <div class="container">
         <div class="section-head">
@@ -788,6 +865,33 @@
           <h2 id="results-title">Doctor results</h2>
           <p class="lead">A few of the 1,200+ doctors we've worked with.</p>
         </div>
+
+        <div class="outcomes">
+          <article class="outcome outcome--feature">
+            <h3>From viral views to <em>three new clinics.</em></h3>
+            <p>Dr. Ryuza went from 32K to 197K followers in 44 days, pulled over 160 million views, brought in 52 high-quality full-paying patients, raised her rates 35%, and expanded to three clinics across her city. Zero dollars spent on ads.</p>
+            <ul class="chips">
+              <li><strong>32K &rarr; 197K</strong> followers in 44 days</li>
+              <li><strong>160M+</strong> views</li>
+              <li><strong>52</strong> full-paying patients</li>
+              <li>Rates up <strong>35%</strong></li>
+              <li><strong>3</strong> clinics</li>
+              <li><strong>$0</strong> on ads</li>
+            </ul>
+          </article>
+
+          <article class="outcome">
+            <h3><em>60% of new patients,</em> from organic alone.</h3>
+            <p>Dr. Diaz started from zero and grew to 201K followers and 80M views in three months. Today, 60% of his new patients come directly from his content. Not referrals. Not ads. His content.</p>
+            <ul class="chips">
+              <li><strong>0 &rarr; 201K</strong> followers</li>
+              <li><strong>80M</strong> views in 3 months</li>
+              <li><strong>60%</strong> of new patients from content</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="eyebrow reach-label">And the reach that made it possible</p>
         <div class="carousel" id="carousel">
           <div class="carousel-track" id="carouselTrack">
             <img class="carousel-item" src="assets/results/69df93e380b446d0fbafb024-480.webp" srcset="assets/results/69df93e380b446d0fbafb024-300.webp 300w, assets/results/69df93e380b446d0fbafb024-480.webp 480w, assets/results/69df93e380b446d0fbafb024-720.webp 720w, assets/results/69df93e380b446d0fbafb024-900.webp 900w, assets/results/69df93e380b446d0fbafb024-1080.webp 1080w" sizes="(min-width: 760px) 240px, 300px" width="1080" height="1080" alt="Doctor result: from 11K to 296K followers, +340M views" loading="lazy" decoding="async" />
@@ -807,7 +911,7 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow">Case studies</p>
-          <h2 id="stories-title">Real clients. Real results.</h2>
+          <h2 id="stories-title">More real clients. Real results.</h2>
         </div>
 
         <!-- Wistia player library (shared by the three client videos below) -->
@@ -885,12 +989,16 @@
             <p>Every view is someone watching you explain a problem they have. Patients book doctors they already know and trust, and watching you over and over is how that trust builds. Each video adds to it, so by the time viewers need care, they already feel they know you and come to you instead of searching for someone new. More views means more people who already trust you, and those people turn into more enquiries and booked patients.</p>
           </details>
           <details>
+            <summary>Why not just run ads like everyone else?</summary>
+            <p>Because your competitors already are, and patients have learned to scroll past them. Ads rent attention. Content owns it. Every video we publish is an asset that keeps working for your practice long after it&rsquo;s posted, and it costs you nothing per view. That&rsquo;s why the doctors winning right now are the ones patients feel like they know before they ever walk in.</p>
+          </details>
+          <details>
             <summary>How do I know this will work for me?</summary>
             <p>Complete the qualification at the top of this page. If your practice qualifies, you book a 45-minute strategy call where we look at your specialty, your goals and your current content. You leave with a 30-day plan either way, and if we don&rsquo;t think this will work for your practice, we&rsquo;ll tell you.</p>
           </details>
           <details>
             <summary>How does the guarantee work?</summary>
-            <p>If you don&rsquo;t get 3M+ real views in 30 days, you get every dollar back. Conditions apply, and we walk you through them on your call.</p>
+            <p>If you don&rsquo;t get 3M+ real views in 30 days, you get every dollar back. The 3M in 30 days guarantee is reserved for practices that meet our qualification criteria, and we confirm yours on the call before anything is signed. Conditions apply, and we walk you through them.</p>
           </details>
           <details>
             <summary>What makes this different from the other options?</summary>
@@ -1167,7 +1275,7 @@
           <source media="(min-width: 470px)" srcset="assets/adamax-metallic-lockup-on-dark.webp" />
           <img class="metallic" src="assets/adamax-lockup-on-dark.webp" alt="Adamax Studios" width="1080" height="360" loading="lazy" />
         </picture>
-        <h2 id="end-title">Book your viral audit</h2>
+        <h2 id="end-title">Book your viral audit.</h2>
         <a href="#qualify" class="btn btn-primary" data-scroll-to="qualify">
           See if my practice qualifies
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>

@@ -2,7 +2,7 @@
 
 A single landing page, styled to the Adamax Studios Brand Kit v1.0:
 
-- **`index.html`**: the page. Hero with the ROAS qualification form → results carousel → case studies → FAQ → proof grid → end card.
+- **`index.html`**: the page. Hero ("We make you the most known doctor in your city.") with the ROAS qualification form → The Known Doctor System (three steps) → Doctor results (two outcome stories, then the follower-growth carousel) → client video case studies → FAQ → every result, sorted → end card.
 - **`assets/`**: everything the page loads, self-hosted (no GHL CDN or Google Fonts):
   - logo files resized for the web from the brand kit originals (table below),
   - `fonts/`: Krona One and Manrope (latin subset, woff2, SIL Open Font License), preloaded,
