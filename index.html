@@ -439,16 +439,10 @@
     /* GoHighLevel calendar: form_embed.js keeps the iframe out of the layout until the
        widget is ready, then resizes it. Reserve the settled height on the panel so the
        page doesn't jump: side-by-side (~787px) from ~1080px wide, stacked (~1,800px) below. */
-    .calendar-panel { position: relative; min-height: 1800px; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+    .calendar-panel { position: relative; min-height: 1800px; }
     @media (min-width: 1080px) { .calendar-panel { min-height: 790px; } }
     .calendar-panel iframe { display: block; }
 
-    .form-panel {
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-panel);
-      overflow: hidden;
-      background: var(--surface);
-    }
 
     /* One-line description and stat chips (used in the client story cards) */
     .case-who {
@@ -906,7 +900,7 @@
         <!-- Booking calendar (GoHighLevel, calendar XDfbRsdGvqIMZ6dmHaIG). id="qualify" is the
              target of every "See if my practice qualifies" button. form_embed.js sizes the iframe. -->
         <div class="hero-form" id="qualify">
-          <div class="form-panel calendar-panel">
+          <div class="calendar-panel">
             <iframe src="https://api.leadconnectorhq.com/widget/booking/XDfbRsdGvqIMZ6dmHaIG" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="lYKSc9pFDFqISGpZIWDS_1797890965648" title="Book your viral audit call"></iframe>
             <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
           </div>
