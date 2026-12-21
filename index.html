@@ -275,27 +275,7 @@
 
     .btn-primary:hover { background: #0A78F0; border-color: #0A78F0; }
 
-    /* Light sweep across the button, cut at the mark's 60° angle */
-    .btn-primary::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -60%;
-      width: 40%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-      transform: skewX(-30deg);
-      animation: sweep 4s ease-in-out 1.2s infinite;
-      pointer-events: none;
-    }
 
-    /* transform (not left) so the sweep never registers as layout shift:
-       -60% → 130% of the button = 475% of the 40%-wide streak */
-    @keyframes sweep {
-      0%   { transform: translateX(0) skewX(-30deg); }
-      35%  { transform: translateX(475%) skewX(-30deg); }
-      100% { transform: translateX(475%) skewX(-30deg); }
-    }
 
 
     /* ── Hero: one centred, stacked column (proof → headline → video → CTA) ── */
@@ -532,7 +512,13 @@
       background: var(--ground);
     }
 
+    .story-media { background-position: center; background-size: cover; }
     .story-media wistia-player { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+    /* Wistia lays its player out from 0px when its API becomes ready, which counts as
+       layout shift. Keep it hidden over its thumbnail until then (script below). */
+    .story-media wistia-player { visibility: hidden; }
+    .story-media wistia-player.is-ready { visibility: visible; }
 
     .stories-cta { margin-top: var(--s5); }
 
@@ -697,15 +683,12 @@
     /* Metallic lockup: hero treatment on pure black. Its drawn logo is 80% of the
        file width, so 420px keeps the artwork above the 320px brand minimum.
        Narrower screens get the flat lockup instead (see <picture>). */
-    .end-card picture { display: block; width: min(100%, 420px); margin-bottom: var(--s5); }
-    .end-card .metallic { width: 100%; height: auto; }
 
-    @media (max-width: 469px) {
-      .end-card picture { width: min(100%, 320px); }
-    }
 
-    .end-card h2 { margin-bottom: var(--s4); }
-    .end-card .caption { margin-top: var(--s3); }
+
+    .end-card h2 { margin-bottom: var(--s4); font-size: clamp(24px, 3.4vw, 36px); }
+    .end-card .btn { min-width: 300px; }
+    .end-card .caption { margin-top: var(--s3); font-size: 14px; line-height: 22px; }
 
     .end-card::after {
       content: '';
@@ -729,7 +712,7 @@
       padding: var(--s5) 0;
     }
 
-    /* Footer: logo, CTA, legal line, centred */
+    /* Footer: logo, one row of legal links, small disclaimer, centred */
     .site-footer .container {
       display: grid;
       gap: var(--s4);
@@ -740,8 +723,12 @@
     /* the lockup's clear space is symmetric, so no left-alignment offset when centred */
     .site-footer .lockup { margin-left: 0; }
 
-    .legal a { color: inherit; text-underline-offset: 2px; }
-    .legal a:hover { color: var(--sky); }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); }
+    .footer-links a { color: var(--ink-muted); text-decoration: none; font-size: 13px; line-height: 20px; }
+    .footer-links a:hover { color: var(--sky); }
+    .footer-links a:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+
+    .site-footer .legal { max-width: 60ch; }
 
     .legal {
       font-size: 12px;
@@ -867,7 +854,6 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; animation: none; }
-      .btn-primary::after { animation: none; display: none; }
       .carousel { overflow-x: auto; }
     }
   </style>
@@ -995,7 +981,7 @@
                 <li><strong>Inbound</strong> discovery calls</li>
               </ul>
             </div>
-            <div class="story-media">
+            <div class="story-media" style="background-image: url('https://fast.wistia.com/embed/medias/megoi5w99b/swatch')">
               <style>wistia-player[media-id='megoi5w99b']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/megoi5w99b/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="megoi5w99b" aspect="0.5625" aria-label="Julie's story"></wistia-player>
             </div>
           </article>
@@ -1010,7 +996,7 @@
                 <li><strong>Inbound</strong> conversations in days</li>
               </ul>
             </div>
-            <div class="story-media">
+            <div class="story-media" style="background-image: url('https://fast.wistia.com/embed/medias/8wc3lrrvha/swatch')">
               <style>wistia-player[media-id='8wc3lrrvha']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/8wc3lrrvha/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="8wc3lrrvha" aspect="0.5625" aria-label="Rohit's story"></wistia-player>
             </div>
           </article>
@@ -1025,7 +1011,7 @@
                 <li>Brand deals with <strong>TikTok, Amazon, Sony</strong></li>
               </ul>
             </div>
-            <div class="story-media">
+            <div class="story-media" style="background-image: url('https://fast.wistia.com/embed/medias/hvuuhgtrkx/swatch')">
               <style>wistia-player[media-id='hvuuhgtrkx']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/hvuuhgtrkx/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="hvuuhgtrkx" aspect="0.5625" aria-label="Mahreen's story"></wistia-player>
             </div>
           </article>
@@ -1344,11 +1330,6 @@
     <!-- End card -->
     <section class="end-card" aria-labelledby="end-title">
       <div class="container">
-        <!-- Metallic lockup only where its artwork can render ≥320px wide; flat lockup below that -->
-        <picture>
-          <source media="(min-width: 470px)" srcset="assets/adamax-metallic-lockup-on-dark.webp" />
-          <img class="metallic" src="assets/adamax-lockup-on-dark.webp" alt="Adamax Studios" width="1080" height="360" loading="lazy" />
-        </picture>
         <h2 id="end-title">Book your viral audit.</h2>
         <a href="#qualify" class="btn btn-primary" data-scroll-to="qualify">
           See if my practice qualifies
@@ -1364,11 +1345,12 @@
   <footer class="site-footer">
     <div class="container">
       <img class="lockup" src="assets/adamax-lockup-on-dark.webp" alt="Adamax Studios" width="480" height="160" loading="lazy" />
-      <a href="#qualify" class="btn btn-primary" data-scroll-to="qualify">
-        See if my practice qualifies
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
-      </a>
-      <p class="legal">&copy; <span class="js-year">2026</span> Adamax Studios. <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/results-disclaimer">Results disclaimer</a>. This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Facebook in any way. Facebook is a trademark of Meta Platforms, Inc.</p>
+      <nav class="footer-links" aria-label="Legal">
+        <a href="/privacy">Privacy policy</a>
+        <a href="/terms">Terms of service</a>
+        <a href="/results-disclaimer">Results disclaimer</a>
+      </nav>
+      <p class="legal">&copy; <span class="js-year">2026</span> Adamax Studios. This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Facebook in any way. Facebook is a trademark of Meta Platforms, Inc.</p>
     </div>
   </footer>
 
@@ -1436,6 +1418,11 @@
       wistiaLoaded = true;
       var lib = document.createElement('script');
       lib.src = 'https://fast.wistia.com/player.js';
+      stories.querySelectorAll('wistia-player').forEach(function (w) {
+        var show = function () { w.classList.add('is-ready'); };
+        w.addEventListener('api-ready', function () { requestAnimationFrame(show); }, { once: true });
+        setTimeout(show, 12000);   // never leave a player hidden if the event doesn't arrive
+      });
       lib.async = true;
       document.head.appendChild(lib);
       stories.querySelectorAll('wistia-player[media-id]').forEach(function (w) {
