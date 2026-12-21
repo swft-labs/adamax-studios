@@ -77,6 +77,6 @@ The booking calendar is a GoHighLevel embed, so it needs a network connection to
 - Follower-growth carousel becomes a static 2-column grid of 4 with "Show all 7" (the marquee still runs on desktop).
 - Client videos are a swipe row, one card at a time. Wistia's scripts load only when the row is within 600px of the viewport.
 - "Every result, sorted" shows 6 screenshots per group (8 on desktop) with "Show all"; screenshots are capped at half the screen height. "Below-average results" is inside a collapsed `<details>` ("See results that underperformed too"); its jump link opens it.
-- A sticky "See if my practice qualifies" bar appears after the hero and hides near the end card and footer.
+- A sticky "See if my practice qualifies" bar slides up once the hero (calendar) is scrolled past and slides away near the end card and footer (no transition with reduced motion).
 - Close: the end card has the only bottom CTA; the footer is logo, a row of legal links and the disclaimer. Buttons are solid (no light sweep).
 - Case-study Wistia players stay hidden over their thumbnail (`.story-media` background) until `api-ready`, so loading causes no layout shift.
