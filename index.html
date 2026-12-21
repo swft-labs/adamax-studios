@@ -172,7 +172,18 @@
     h1 .accent { color: var(--sky); }
 
     /* First sentence of the headline, set as a kicker line above the promise */
-    .lead strong.accent { color: var(--sky); font-weight: 600; }
+    /* First line of the hero h1: small letter-spaced kicker above the headline */
+    .h1-kicker {
+      display: block;
+      margin-bottom: 12px;
+      font-family: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 18px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
     .nowrap { white-space: nowrap; }
 
     h2 {
@@ -323,7 +334,7 @@
     .proof-tag strong { color: var(--ink); font-weight: 700; }
     .proof-tag .sep { width: 1px; height: 12px; background: var(--hairline); }
 
-    .hero h1 { margin-bottom: var(--s3); }
+    .hero h1 { margin-bottom: var(--s3); text-wrap: balance; }
 
     .hero .lead { margin: 0 auto var(--s4); }
 
@@ -387,8 +398,9 @@
       .hero { padding: var(--s4) 0 var(--s6); }
       .hero-stack { max-width: 760px; }
       .proof-tag { margin-bottom: var(--s3); }
+      .h1-kicker { margin-bottom: 8px; font-size: 12px; }
       .hero h1 { font-size: 34px; margin-bottom: 12px; }
-      .hero .lead { font-size: 15px; line-height: 24px; margin-bottom: var(--s3); max-width: 72ch; }
+      .hero .lead { font-size: 15px; line-height: 24px; margin-bottom: var(--s3); max-width: none; }
     }
 
     @media (max-width: 480px) {
@@ -874,9 +886,9 @@
             <span>The content system behind 1,200+ doctors and 9B+ organic views.</span>
           </p>
 
-          <h1 class="reveal d2">We make you the <span class="accent">most known doctor</span> in your city.</h1>
+          <h1 class="reveal d2"><span class="h1-kicker">Done-for-you organic content.</span> We make you the <span class="accent">most known doctor</span> in your city.</h1>
 
-          <p class="lead reveal d3">Done-for-you organic content, engineered to make patients choose you over every telehealth clinic and pill mill in your area.<br>Backed by <strong class="accent">3M+ real views in 30 days</strong>, or every dollar back.</p>
+          <p class="lead reveal d3">Engineered to make patients choose you over every telehealth clinic and pill mill in your area.<br>Backed by 3M+ real views in 30 days, or every dollar back.</p>
 
         </div>
 
