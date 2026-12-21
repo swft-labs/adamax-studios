@@ -37,8 +37,9 @@ Asset paths are root-absolute (`/client-results/assets/...`) so the page works w
 Edit the `CONFIG` block at the top of the script:
 
 - `CTA_URL`: set this to show the "Book a call" buttons in the nav and end card. They stay hidden while it is empty.
-- `CAROUSEL` / `PROOF`: GHL media IDs for the carousel and the proof grid.
-- `PROOF_INITIAL`: how many proof images show before "Show all".
+- `CAROUSEL`: GHL media IDs for the carousel.
+- `PROOF_TIERS`: the proof screenshots in three groups (cherry-picked winners, average results, below-average results), each entry `[id, caption, alt text]`, highest number first. Groups are set by the biggest number a screenshot shows: 10M+ views on one video or in one month, 1M–10M, and under 1M or a follower milestone. To move a result, move its line to another group.
+- `PROOF_INITIAL`: how many screenshots each group shows before "Show all" (a group with only one or two more is shown in full).
 
 ## Preview
 
