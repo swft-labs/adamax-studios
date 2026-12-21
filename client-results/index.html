@@ -469,7 +469,6 @@ html, body { margin: 0; background: #000; }
   transition: border-color .2s var(--ease);
 }
 .adx-tier-nav a:hover { border-color: var(--sky); }
-.adx-tier-nav span { color: var(--sky); font-variant-numeric: tabular-nums; }
 
 .adx-tier { scroll-margin-top: 24px; }
 .adx-tier + .adx-tier { margin-top: 64px; }
@@ -786,7 +785,7 @@ html, body { margin: 0; background: #000; }
         <div class="adx-section-head adx-reveal">
           <p class="adx-eyebrow">Proof</p>
           <h2 class="adx-display adx-h2" id="adx-proof-title">Every result, sorted</h2>
-          <p class="adx-lead">All 50 client screenshots on this page, in three groups by the biggest number each one shows. The groups compare these results with each other.</p>
+          <p class="adx-lead">50+ client screenshots, in three groups by the biggest number each one shows. The groups compare these results with each other.</p>
           <ul class="adx-tier-nav" id="adxTierNav" aria-label="Result groups"></ul>
         </div>
         <div id="adxTiers"></div>
@@ -1157,7 +1156,7 @@ html, body { margin: 0; background: #000; }
       var shown = n - PROOF_INITIAL > 2 ? PROOF_INITIAL : n;
 
       var navLi = document.createElement('li');
-      navLi.innerHTML = '<a href="#' + id + '">' + tier.title + ' <span>' + n + '</span></a>';
+      navLi.innerHTML = '<a href="#' + id + '">' + tier.title + '</a>';
       nav.appendChild(navLi);
 
       var section = document.createElement('section');
