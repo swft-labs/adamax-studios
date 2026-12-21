@@ -64,14 +64,14 @@ The booking calendar is a GoHighLevel embed, so it needs a network connection to
 
 - **Carousel images:** the `<img class="carousel-item">` tags inside `#carouselTrack`. Each needs its `results/` WebP widths, `width`/`height` and `alt`.
 - **More results:** three groups (`#tier-winners`, `#tier-average`, `#tier-below`), the same grouping and captions as `/client-results`. Each `.tier-item` has a caption (`.tier-cap`) and its `proof/` image; items after the first 8 in a group start `hidden` and a "Show all" button reveals them.
-- **Client stories:** the three `.story` cards (text beside a video). Each has a headline, one line and three stat chips; wrap the number in a chip in `<strong>` to colour it. The videos are vertical Wistia embeds (Julie `megoi5w99b`, Rohit `8wc3lrrvha`, Mahreen `hvuuhgtrkx`) pinned in a 9:16 box; `player.js` is loaded once above the cards.
+- **Client stories:** the three `.story` cards (text beside a video). Each has an outcome headline, a two-sentence `.story-sub`, three stat chips (wrap the number in `<strong>` to colour it) and a before/after block (`.ba-wrap`: clients / mo, revenue / mo). **The before/after figures are placeholders**: the block has `data-placeholder hidden`, and a script only shows it on localhost, `-git-` branch previews or with `?placeholders=1`, so it never appears on the live domains. When real numbers arrive, replace the values and remove `data-placeholder hidden` and the "Placeholder figures" note. The videos are vertical Wistia embeds (Julie `megoi5w99b`, Rohit `8wc3lrrvha`, Mahreen `hvuuhgtrkx`) pinned in a 9:16 box; `player.js` is loaded once above the cards.
 - **Booking calendar:** the GoHighLevel calendar (`XDfbRsdGvqIMZ6dmHaIG`) in the hero, inside `#qualify` (every "See if my practice qualifies" button scrolls there). `form_embed.js` sizes the iframe; `.calendar-panel` reserves its settled height (790px from 1080px wide, 1,800px below) so loading causes no layout shift.
-- **FAQ:** the `<details>` items in the FAQ section. Only the first is open by default (`<details open>`). Answers are `.lines` blocks, one sentence per `<span class="ln">`, max 4 lines on a phone.
+- **FAQ:** the `<details>` items in the FAQ section. Only the first is open by default (`<details open>`). Answers are short plain paragraphs (two sentences).
 - Every CTA uses `data-scroll-to="qualify"`. One delegated click handler smooth-scrolls to the form without adding a `#hash` to the URL.
 
 ## Mobile rules (phones, under 760px)
 
-- Single column; body copy 16px at 1.6 line height; one sentence per line (`.lines` / `.ln`).
+- Single column; body copy 16px at 1.6 line height. Where a sentence is put on its own line with `<br>`, keep a space before the `<br>` so copied / screen-read text doesn't run sentences together.
 - The Known Doctor System moves stack with hairline dividers (three columns on desktop, no card boxes).
 - Section spacing is 90px (64px + 40%).
 - Follower-growth carousel becomes a static 2-column grid of 4 with "Show all 7" (the marquee still runs on desktop).
