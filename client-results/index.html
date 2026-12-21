@@ -436,6 +436,55 @@ html, body { margin: 0; background: #000; }
 .adx-grid-item:hover { border-color: var(--sky); }
 .adx-grid-item[hidden] { display: none; }
 .adx-grid-item button { display: block; width: 100%; cursor: zoom-in; }
+/* Caption sits above the image so captions line up across a row even
+   though chat and reel screenshots have different heights. */
+.adx-grid-cap {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ── Result groups ── */
+.adx-tier-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.adx-tier-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .2s var(--ease);
+}
+.adx-tier-nav a:hover { border-color: var(--sky); }
+.adx-tier-nav span { color: var(--sky); font-variant-numeric: tabular-nums; }
+
+.adx-tier { scroll-margin-top: 24px; }
+.adx-tier + .adx-tier { margin-top: 64px; }
+.adx-tier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+.adx-tier-head .adx-eyebrow { flex-basis: 100%; color: var(--ink-muted); }
+.adx-tier-head h3 { font-size: 20px; line-height: 28px; font-weight: 700; }
+.adx-tier-head p { flex-basis: 100%; color: var(--ink-muted); }
 .adx-grid-item img { width: 100%; height: auto; }
 
 .adx-more {
@@ -596,6 +645,7 @@ html, body { margin: 0; background: #000; }
   .adx-h2 { font-size: 20px; line-height: 26px; }
 
   .adx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .adx-grid-cap { min-height: 52px; padding: 8px 10px; }   /* two lines, so screenshots in a row line up */
   .adx-tile img { width: 220px; height: 220px; }
 
   .adx-end { padding: 80px 0; }
@@ -735,16 +785,11 @@ html, body { margin: 0; background: #000; }
       <div class="adx-container">
         <div class="adx-section-head adx-reveal">
           <p class="adx-eyebrow">Proof</p>
-          <h2 class="adx-display adx-h2" id="adx-proof-title">More client results</h2>
-          <p class="adx-lead">Messages and screenshots from Adamax clients. Real numbers, no ads.</p>
+          <h2 class="adx-display adx-h2" id="adx-proof-title">Every result, sorted</h2>
+          <p class="adx-lead">All 50 client screenshots on this page, in three groups by the biggest number each one shows. The groups compare these results with each other.</p>
+          <ul class="adx-tier-nav" id="adxTierNav" aria-label="Result groups"></ul>
         </div>
-        <ul class="adx-grid" id="adxGrid"></ul>
-        <div class="adx-more" id="adxMoreWrap" hidden>
-          <button type="button" class="adx-btn adx-btn--secondary" id="adxMore" aria-controls="adxGrid" aria-expanded="false">
-            <span id="adxMoreLabel">Show all results</span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
-          </button>
-        </div>
+        <div id="adxTiers"></div>
       </div>
     </section>
 
@@ -825,66 +870,91 @@ html, body { margin: 0; background: #000; }
     { id: '69df93e3190683601a5d6d6f', alt: 'Before and after: Card headed "From 780 to 223K followers, +310M views", showing @evandrosilvarodrig\'s profile above @nathalia.braga\'s' }
   ];
 
-  // Proof screenshots. w/h are the source dimensions, used to reserve
-  // space so the grid doesn't jump while images load.
-  var CHATS = { w: 1318, h: 2650 };   // client chat screenshots
-  var REELS = { w: 1080, h: 1920 };   // view-count screenshots
-  var PROOF = [].concat(
-    [
-      ['696faa9b0e12ab6e16d65f32', 'Client group chat: "We got almost 200k views for the video we posted yesterday on TikTok"'],
-      ['696faa9b0e12abae96d65f31', 'Chat with Rohit sharing YouTube Shorts stats: 1,160,148 views, +322,608 in the last 48 hours'],
-      ['696faa9b15885e14a5f6fec1', 'Chat with Natassia and her TikTok profile: a clip at "1.2 million, and on Monday we were at 900K"'],
-      ['696faa9b193b56731c7be105', 'Chat with Mahreen: Instagram grid with a 607K-view reel circled, "omg this is doing great"'],
-      ['696faa9b4a64643e83c6e431', 'Group chat celebrating Karak with Mahreen reaching 100K followers on TikTok'],
-      ['696faa9b4a646454f9c6e433', 'Group chat with Dr. Hasia: "I think I\'ll be on 100k by the end of the week"'],
-      ['696faa9b4a64648261c6e42f', 'Chat sharing Instagram reel insights: 1,638,359 views on a single reel'],
-      ['696faa9b4a6464b67dc6e42e', 'Group chat: "Erim\'s clip hit a million", with the Punjabi Pride clip at 1M views'],
-      ['696faa9b4a6464c326c6e430', 'Team update in a client group chat: 294K views on the second clip'],
-      ['696faa9b4a6464ce7ac6e42d', 'Chat with Mahreen\'s team: YouTube grid with a 1.3M-view video circled, "Millions on YouTube as well"'],
-      ['696faa9b7b1aed22ad237b5e', 'Group chat congratulating Biljana Markova, with her Instagram profile and recent reels'],
-      ['696faa9b7b1aed8568237b4b', 'Client update: close to 60K on Facebook and 116K combined followers across all accounts'],
-      ['696faa9b7b1aed8e82237b5d', 'Message from Weverton: from zero to nearly 1 million YouTube views, with qualified leads from the channel'],
-      ['696faa9b7b1aeda491237b56', 'Chat with Mahreen: a reel at 24.7M views that "just grew 5M views during the last 10 days"'],
-      ['696faa9bd4fb9005fe818dce', 'Monthly performance report for Karak with Mahreen: 19,369,582 views in one month'],
-      ['696faa9bd4fb905e9d818dcf', 'Chat with Mahreen: "Omg the video is at 300K on TikTok"'],
-      ['696faa9bd4fb906b16818dcd', 'Nurture2Sleep group chat celebrating Julie\'s clip reaching 1.3M views on TikTok'],
-      ['696faa9bd4fb909ec6818dc6', 'Three-month summary: 79,979,708 views, +125,000 Instagram and +62,000 TikTok followers, 3,470,428 average views per video'],
-      ['696faa9beb392b4659fed3e1', 'Client team update: "Our recent clip hit 2.3 million views on Instagram"'],
-      ['696faa9beb392b8803fed3dd', 'Chat with Dr. Niya after her first clip passed 1M views: "Never expected it to go this viral"']
-    ].map(function (r) { return { id: r[0], alt: r[1], w: CHATS.w, h: CHATS.h }; }),
-    [
-      ['67b2d7b811feb954bdd4044c', 'Reel by @vanessalles with 5.1 million views'],
-      ['67b2d7b870fcfe76ac265ef8', 'Reel by @therapywith_aditivc with 9.9 million views'],
-      ['67b2d7b8afe6aed4f6aa8858', 'Reel by Jéssica Barros with 7.5 million views'],
-      ['67b2d7b911feb93fc0d40450', 'Reel by @doctorhasia with 14.7 million views'],
-      ['67b2d7b911feb94ac5d4044d', 'Reel by @therapywith_aditivc with 12.1 million views'],
-      ['67b2d7b911feb9d5dad4044f', 'Reel by @nayradelduca with 9.4 million views'],
-      ['67b2d7b911feb9f51cd4044e', 'Reel by @ryuzagoncalves with 12.8 million views'],
-      ['67b2d7b92aa0e900b6efb03d', 'Reel by @vanessalles with 7.9 million views'],
-      ['67b2d7b92aa0e93f19efb041', 'Reel by @karakwithmahreen with 7.8 million views'],
-      ['67b2d7b92aa0e943e6efb03c', 'Reel by Karak with Mahreen with 6.3 million views'],
-      ['67b2d7b92aa0e94648efb042', 'Reel by @doctorhasia with 18.5 million views'],
-      ['67b2d7b92aa0e952c3efb040', 'Reel by @evandrosilvarodrig with 15.8 million views'],
-      ['67b2d7b92aa0e96ac8efb03b', 'Reel by @noonanafousi with 6.3 million views'],
-      ['67b2d7b92aa0e98d79efb03a', 'Reel by @nayradelduca with 9.3 million views'],
-      ['67b2d7b92aa0e9950defb03f', 'Reel by @ryuzagoncalves with 12.3 million views'],
-      ['67b2d7b92aa0e9e2e9efb03e', 'Reel by @doctorhasia with 10.2 million views'],
-      ['67b2d7b92de3ab01559d3519', 'Reel by Karak with Mahreen with 14.1 million views'],
-      ['67b2d7b92de3ab138f9d3517', 'Reel by @thehaalchaalproject with 77.5 million views'],
-      ['67b2d7b92de3ab37689d3516', 'Reel by @noonanafousi with 8 million views'],
-      ['67b2d7b92de3ab40909d3514', 'Reel by @evandrosilvarodrig with 19.6 million views'],
-      ['67b2d7b92de3ab50bd9d3518', 'Reel by @karakwithmahreen with 24.7 million views'],
-      ['67b2d7b92de3abc1269d3515', 'Reel by @ryuzagoncalves with 16.5 million views'],
-      ['67b2d7b92de3abe3bd9d351a', 'Reel by Natassia with 4.2 million views'],
-      ['67b2d7b970fcfe2dac265efc', 'Reel by Jéssica Barros with 11.6 million views'],
-      ['67b2d7b970fcfe6457265efa', 'Reel by @marcosfreitas with 10.1 million views'],
-      ['67b2d7b970fcfe89a1265efb', 'Reel by @evandrosilvarodrig with 9 million views'],
-      ['67b2d7b970fcfea762265ef9', 'Reel by @therapywith_aditivc with 9 million views'],
-      ['67b2d7b9afe6ae0279aa8859', 'Reel by Natassia with 2.7 million views'],
-      ['67b2d7b9afe6ae5ac9aa885b', 'Reel by @doctorhasia with 9.8 million views'],
-      ['67b2d7b9afe6ae62a8aa885a', 'Reel by @nataliabeauty with 21.8 million views']
-    ].map(function (r) { return { id: r[0], alt: r[1], w: REELS.w, h: REELS.h }; })
-  );
+  // Proof screenshots, in three groups ranked by the biggest number each
+  // screenshot shows (views on one video, or in one month). Within a group
+  // they run from highest to lowest. label is shown above each screenshot.
+  // w/h are the source dimensions, used to reserve space while images load.
+  var CHATS = { w: 1318, h: 2650 };   // client chat screenshots (696faa…)
+  var REELS = { w: 1080, h: 1920 };   // view-count screenshots (67b2d7…)
+  var PROOF_TIERS = [
+    {
+      key: 'winners',
+      title: 'Cherry-picked winners',
+      desc: 'The best of the best: 10M+ views on one video, or in one month.',
+      items: [
+        ['67b2d7b92de3ab138f9d3517', '77.5M views on one reel', 'Reel by @thehaalchaalproject with 77.5 million views'],
+        ['696faa9bd4fb909ec6818dc6', '80M views in 3 months', 'Three-month summary: 79,979,708 views, +125,000 Instagram and +62,000 TikTok followers, 3,470,428 average views per video'],
+        ['67b2d7b92de3ab50bd9d3518', '24.7M views on one reel', 'Reel by @karakwithmahreen with 24.7 million views'],
+        ['696faa9b7b1aeda491237b56', '24.7M views on one reel', 'Chat with Mahreen: a reel at 24.7M views that "just grew 5M views during the last 10 days"'],
+        ['67b2d7b9afe6ae62a8aa885a', '21.8M views on one reel', 'Reel by @nataliabeauty with 21.8 million views'],
+        ['67b2d7b92de3ab40909d3514', '19.6M views on one reel', 'Reel by @evandrosilvarodrig with 19.6 million views'],
+        ['696faa9bd4fb9005fe818dce', '19.4M views in one month', 'Monthly performance report for Karak with Mahreen: 19,369,582 views in one month'],
+        ['67b2d7b92aa0e94648efb042', '18.5M views on one reel', 'Reel by @doctorhasia with 18.5 million views'],
+        ['67b2d7b92de3abc1269d3515', '16.5M views on one reel', 'Reel by @ryuzagoncalves with 16.5 million views'],
+        ['67b2d7b92aa0e952c3efb040', '15.8M views on one reel', 'Reel by @evandrosilvarodrig with 15.8 million views'],
+        ['67b2d7b911feb93fc0d40450', '14.7M views on one reel', 'Reel by @doctorhasia with 14.7 million views'],
+        ['67b2d7b92de3ab01559d3519', '14.1M views on one reel', 'Reel by Karak with Mahreen with 14.1 million views'],
+        ['67b2d7b911feb9f51cd4044e', '12.8M views on one reel', 'Reel by @ryuzagoncalves with 12.8 million views'],
+        ['67b2d7b92aa0e9950defb03f', '12.3M views on one reel', 'Reel by @ryuzagoncalves with 12.3 million views'],
+        ['67b2d7b911feb94ac5d4044d', '12.1M views on one reel', 'Reel by @therapywith_aditivc with 12.1 million views'],
+        ['67b2d7b970fcfe2dac265efc', '11.6M views on one reel', 'Reel by Jéssica Barros with 11.6 million views'],
+        ['67b2d7b92aa0e9e2e9efb03e', '10.2M views on one reel', 'Reel by @doctorhasia with 10.2 million views'],
+        ['67b2d7b970fcfe6457265efa', '10.1M views on one reel', 'Reel by @marcosfreitas with 10.1 million views']
+      ]
+    },
+    {
+      key: 'average',
+      title: 'Average results',
+      desc: '1M to 10M views on one video.',
+      items: [
+        ['67b2d7b870fcfe76ac265ef8', '9.9M views on one reel', 'Reel by @therapywith_aditivc with 9.9 million views'],
+        ['67b2d7b9afe6ae5ac9aa885b', '9.8M views on one reel', 'Reel by @doctorhasia with 9.8 million views'],
+        ['67b2d7b911feb9d5dad4044f', '9.4M views on one reel', 'Reel by @nayradelduca with 9.4 million views'],
+        ['67b2d7b92aa0e98d79efb03a', '9.3M views on one reel', 'Reel by @nayradelduca with 9.3 million views'],
+        ['67b2d7b970fcfe89a1265efb', '9M views on one reel', 'Reel by @evandrosilvarodrig with 9 million views'],
+        ['67b2d7b970fcfea762265ef9', '9M views on one reel', 'Reel by @therapywith_aditivc with 9 million views'],
+        ['67b2d7b92de3ab37689d3516', '8M views on one reel', 'Reel by @noonanafousi with 8 million views'],
+        ['67b2d7b92aa0e900b6efb03d', '7.9M views on one reel', 'Reel by @vanessalles with 7.9 million views'],
+        ['67b2d7b92aa0e93f19efb041', '7.8M views on one reel', 'Reel by @karakwithmahreen with 7.8 million views'],
+        ['67b2d7b8afe6aed4f6aa8858', '7.5M views on one reel', 'Reel by Jéssica Barros with 7.5 million views'],
+        ['67b2d7b92aa0e943e6efb03c', '6.3M views on one reel', 'Reel by Karak with Mahreen with 6.3 million views'],
+        ['67b2d7b92aa0e96ac8efb03b', '6.3M views on one reel', 'Reel by @noonanafousi with 6.3 million views'],
+        ['67b2d7b811feb954bdd4044c', '5.1M views on one reel', 'Reel by @vanessalles with 5.1 million views'],
+        ['67b2d7b92de3abe3bd9d351a', '4.2M views on one reel', 'Reel by Natassia with 4.2 million views'],
+        ['67b2d7b9afe6ae0279aa8859', '2.7M views on one reel', 'Reel by Natassia with 2.7 million views'],
+        ['696faa9beb392b4659fed3e1', '2.3M views on one clip', 'Client team update: "Our recent clip hit 2.3 million views on Instagram"'],
+        ['696faa9b4a64648261c6e42f', '1.6M views on one reel', 'Chat sharing Instagram reel insights: 1,638,359 views on a single reel'],
+        ['696faa9b4a6464ce7ac6e42d', '1.3M views on one video', 'Chat with Mahreen\'s team: YouTube grid with a 1.3M-view video circled, "Millions on YouTube as well"'],
+        ['696faa9bd4fb906b16818dcd', '1.3M views on one clip', 'Nurture2Sleep group chat celebrating Julie\'s clip reaching 1.3M views on TikTok'],
+        ['696faa9b15885e14a5f6fec1', '1.2M views on one clip', 'Chat with Natassia and her TikTok profile: a clip at "1.2 million, and on Monday we were at 900K"'],
+        ['696faa9b0e12abae96d65f31', '1.16M views on one Short', 'Chat with Rohit sharing YouTube Shorts stats: 1,160,148 views, +322,608 in the last 48 hours'],
+        ['696faa9b4a6464b67dc6e42e', '1M views on one clip', 'Group chat: "Erim\'s clip hit a million", with the Punjabi Pride clip at 1M views'],
+        ['696faa9beb392b8803fed3dd', '1M views on one clip', 'Chat with Dr. Niya after her first clip passed 1M views: "Never expected it to go this viral"']
+      ]
+    },
+    {
+      key: 'below',
+      title: 'Below-average results',
+      desc: 'Under 1M views on one video, or a follower milestone.',
+      items: [
+        ['696faa9b7b1aed8e82237b5d', '887K YouTube channel views', 'Message from Weverton: from zero to nearly 1 million YouTube views, with qualified leads from the channel'],
+        ['696faa9b193b56731c7be105', '607K views on one reel', 'Chat with Mahreen: Instagram grid with a 607K-view reel circled, "omg this is doing great"'],
+        ['696faa9bd4fb905e9d818dcf', '300K views on one video', 'Chat with Mahreen: "Omg the video is at 300K on TikTok"'],
+        ['696faa9b4a6464c326c6e430', '294K views on one clip', 'Team update in a client group chat: 294K views on the second clip'],
+        ['696faa9b0e12ab6e16d65f32', 'About 200K views on one video', 'Client group chat: "We got almost 200k views for the video we posted yesterday on TikTok"'],
+        ['696faa9b7b1aed8568237b4b', '116K followers across accounts', 'Client update: close to 60K on Facebook and 116K combined followers across all accounts'],
+        ['696faa9b4a64643e83c6e431', '100K TikTok followers', 'Group chat celebrating Karak with Mahreen reaching 100K followers on TikTok'],
+        ['696faa9b4a646454f9c6e433', 'Close to 100K followers', 'Group chat with Dr. Hasia: "I think I\'ll be on 100k by the end of the week"'],
+        ['696faa9b7b1aed22ad237b5e', '34.2K views in 30 days', 'Group chat congratulating Biljana Markova, with her Instagram profile and recent reels']
+      ]
+    }
+  ].map(function (t) {
+    t.items = t.items.map(function (r) {
+      var d = r[0].indexOf('696faa') === 0 ? CHATS : REELS;
+      return { id: r[0], label: r[1], alt: r[2], w: d.w, h: d.h };
+    });
+    return t;
+  });
 
   // Screenshots with the old "Spreed" branding covered up. These are served
   // from assets/proof/ (<id>-360.webp / <id>-720.webp for the grid,
@@ -899,8 +969,9 @@ html, body { margin: 0; background: #000; }
     '696faa9bd4fb909ec6818dc6', '696faa9beb392b4659fed3e1', '696faa9beb392b8803fed3dd'
   ];
 
-  // Proof images shown before "Show all".
-  var PROOF_INITIAL = 12;
+  // Proof images shown per group before "Show all" (a group with only one
+  // or two more is shown in full).
+  var PROOF_INITIAL = 8;
 
   /* ──────────────────────────────────────────────────────────── */
 
@@ -1074,52 +1145,92 @@ html, body { margin: 0; background: #000; }
     }
   })();
 
-  /* ── Proof grid ───────────────────────────────────────────── */
+  /* ── Proof groups ─────────────────────────────────────────── */
   (function () {
-    var grid = document.getElementById('adxGrid');
-    var moreWrap = document.getElementById('adxMoreWrap');
-    var moreBtn = document.getElementById('adxMore');
-    var frag = document.createDocumentFragment();
+    var wrap = document.getElementById('adxTiers');
+    var nav = document.getElementById('adxTierNav');
+    var CHEVRON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>';
 
-    PROOF.forEach(function (item, i) {
-      var li = document.createElement('li');
-      li.className = 'adx-grid-item';
-      if (i >= PROOF_INITIAL) li.hidden = true;
+    PROOF_TIERS.forEach(function (tier, t) {
+      var id = 'adx-tier-' + tier.key;
+      var n = tier.items.length;
+      var shown = n - PROOF_INITIAL > 2 ? PROOF_INITIAL : n;
 
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', 'Enlarge: ' + item.alt);
-      btn.addEventListener('click', function () { lbOpen(PROOF, i, 'Proof screenshot'); });
+      var navLi = document.createElement('li');
+      navLi.innerHTML = '<a href="#' + id + '">' + tier.title + ' <span>' + n + '</span></a>';
+      nav.appendChild(navLi);
 
-      var img = withFallback(document.createElement('img'), item.id);
-      img.src = sized(item.id, 640);
-      img.srcset = srcsetFor(item.id, [320, 480, 640]);
-      img.sizes = '(max-width: 640px) 45vw, (max-width: 900px) 31vw, 230px';
-      img.width = item.w;
-      img.height = item.h;
-      img.alt = item.alt;
-      img.loading = 'lazy';
-      img.decoding = 'async';
+      var section = document.createElement('section');
+      section.className = 'adx-tier';
+      section.id = id;
+      section.setAttribute('aria-labelledby', id + '-title');
+      section.innerHTML =
+        '<div class="adx-tier-head">' +
+          '<p class="adx-eyebrow">Group ' + (t + 1) + ' of ' + PROOF_TIERS.length + '</p>' +
+          '<h3 id="' + id + '-title">' + tier.title + '</h3>' +
+          '<span class="adx-tag">' + n + ' results</span>' +
+          '<p>' + tier.desc + '</p>' +
+        '</div>';
 
-      btn.appendChild(img);
-      li.appendChild(btn);
-      frag.appendChild(li);
-    });
-    grid.appendChild(frag);
+      var grid = document.createElement('ul');
+      grid.className = 'adx-grid';
+      grid.id = id + '-grid';
 
-    if (PROOF.length > PROOF_INITIAL) {
-      grid.classList.add('is-collapsed');
-      document.getElementById('adxMoreLabel').textContent = 'Show all ' + PROOF.length + ' results';
-      moreWrap.hidden = false;
-      moreBtn.addEventListener('click', function () {
-        grid.querySelectorAll('.adx-grid-item[hidden]').forEach(function (li) { li.hidden = false; });
-        grid.classList.remove('is-collapsed');
-        moreBtn.setAttribute('aria-expanded', 'true');
-        moreWrap.hidden = true;
-        var next = grid.children[PROOF_INITIAL];
-        if (next) next.querySelector('button').focus({ preventScroll: true });
+      tier.items.forEach(function (item, i) {
+        var li = document.createElement('li');
+        li.className = 'adx-grid-item';
+        if (i >= shown) li.hidden = true;
+
+        var cap = document.createElement('p');
+        cap.className = 'adx-grid-cap';
+        cap.textContent = item.label;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Enlarge: ' + item.alt);
+        btn.addEventListener('click', function () { lbOpen(tier.items, i, tier.title); });
+
+        var img = withFallback(document.createElement('img'), item.id);
+        img.src = sized(item.id, 640);
+        img.srcset = srcsetFor(item.id, [320, 480, 640]);
+        img.sizes = '(max-width: 640px) 45vw, (max-width: 900px) 31vw, 230px';
+        img.width = item.w;
+        img.height = item.h;
+        img.alt = item.alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+
+        btn.appendChild(img);
+        li.appendChild(cap);
+        li.appendChild(btn);
+        grid.appendChild(li);
       });
-    }
+      section.appendChild(grid);
+
+      if (shown < n) {
+        grid.classList.add('is-collapsed');
+        var more = document.createElement('div');
+        more.className = 'adx-more';
+        var moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        moreBtn.className = 'adx-btn adx-btn--secondary';
+        moreBtn.setAttribute('aria-controls', grid.id);
+        moreBtn.setAttribute('aria-expanded', 'false');
+        moreBtn.innerHTML = '<span>Show all ' + n + ' ' + tier.title.toLowerCase() + '</span>' + CHEVRON;
+        moreBtn.addEventListener('click', function () {
+          grid.querySelectorAll('.adx-grid-item[hidden]').forEach(function (li) { li.hidden = false; });
+          grid.classList.remove('is-collapsed');
+          moreBtn.setAttribute('aria-expanded', 'true');
+          more.hidden = true;
+          var next = grid.children[shown];
+          if (next) next.querySelector('button').focus({ preventScroll: true });
+        });
+        more.appendChild(moreBtn);
+        section.appendChild(more);
+      }
+
+      wrap.appendChild(section);
+    });
   })();
 
   /* ── Case-study videos (Wistia) ───────────────────────────── */
