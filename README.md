@@ -66,5 +66,14 @@ The qualification form is a ROASForm embed, so it needs a network connection to 
 - **More results:** three groups (`#tier-winners`, `#tier-average`, `#tier-below`), the same grouping and captions as `/client-results`. Each `.tier-item` has a caption (`.tier-cap`) and its `proof/` image; items after the first 8 in a group start `hidden` and a "Show all" button reveals them.
 - **Client stories:** the three `.story` cards (text beside a video). Each has a headline, one line and three stat chips; wrap the number in a chip in `<strong>` to colour it. The videos are vertical Wistia embeds (Julie `megoi5w99b`, Rohit `8wc3lrrvha`, Mahreen `hvuuhgtrkx`) pinned in a 9:16 box; `player.js` is loaded once above the cards.
 - **Form:** the ROASForm embed in the hero, inside `#qualify` (every "See if my practice qualifies" button scrolls there) (form ID `924236-f7060d-0db987`), inline at 600px with `fullScreen: true`: once a visitor answers the first question it takes over the screen, and its × returns them to the same spot on the page with their progress kept. Its colours and theme are set in the ROASForm dashboard.
-- **FAQ:** the six `<details>` items in the FAQ section. Only the first is open by default (`<details open>`); each question toggles its answer.
+- **FAQ:** the `<details>` items in the FAQ section. Only the first is open by default (`<details open>`). Answers are `.lines` blocks, one sentence per `<span class="ln">`, max 4 lines on a phone.
 - Every CTA uses `data-scroll-to="qualify"`. One delegated click handler smooth-scrolls to the form without adding a `#hash` to the URL.
+
+## Mobile rules (phones, under 760px)
+
+- Single column; body copy 16px at 1.6 line height; one sentence per line (`.lines` / `.ln`).
+- Section spacing is 90px (64px + 40%).
+- Follower-growth carousel becomes a static 2-column grid of 4 with "Show all 7" (the marquee still runs on desktop).
+- Client videos are a swipe row, one card at a time. Wistia's scripts load only when the row is within 600px of the viewport.
+- "Every result, sorted" shows 6 screenshots per group (8 on desktop) with "Show all"; screenshots are capped at half the screen height. "Below-average results" is inside a collapsed `<details>` ("See results that underperformed too"); its jump link opens it.
+- A sticky "See if my practice qualifies" bar appears after the hero and hides near the end card and footer.

@@ -331,22 +331,24 @@
     .hero-form { margin-top: var(--s2); scroll-margin-top: var(--s3); }
 
     /* ── The Known Doctor System ── */
-    .steps { list-style: none; display: grid; gap: var(--s3); }
-    @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: var(--s4); } }
+    .moves { list-style: none; display: grid; gap: var(--s4); max-width: 84ch; }
 
-    .step {
-      padding: var(--s4);
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-panel);
+    .moves li {
+      display: flex;
+      gap: var(--s3);
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink);
     }
 
-    .step-num { display: block; font-family: var(--display); font-size: 14px; line-height: 20px; color: var(--sky); margin-bottom: var(--s3); }
-    .step h3 { font-weight: 700; font-size: 18px; line-height: 26px; color: var(--ink); margin-bottom: var(--s2); }
-    .step p { color: var(--ink-muted); }
+    .move-num { flex: 0 0 28px; font-family: var(--display); font-size: 14px; line-height: 28.8px; color: var(--sky); }
 
-    .system-close { margin-top: var(--s5); max-width: 68ch; font-size: 17px; line-height: 28px; color: var(--ink-muted); }
-    .system-close strong { color: var(--ink); font-weight: 700; }
+    .system-close { margin-top: var(--s5); max-width: 68ch; font-size: 17px; line-height: 1.6; color: var(--ink-muted); }
+    /* One sentence per line */
+    .lines .ln { display: block; }
+    .lines .ln + .ln { margin-top: 6px; }
+
+    .system-close--strong { margin-top: var(--s3); color: var(--ink); font-weight: 700; }
 
     /* ── Doctor outcome stories ── */
     .outcomes { display: grid; gap: var(--s4); margin-bottom: var(--s6); }
@@ -395,8 +397,9 @@
     }
 
     /* ── Sections ── */
+    /* Section spacing: 64px + 40% */
     .section {
-      padding: var(--s6) 0;
+      padding: 90px 0;
       border-top: 1px solid var(--hairline);
     }
 
@@ -700,33 +703,19 @@
       padding: var(--s5) 0;
     }
 
-    /* Footer: everything centred, logo above the links */
+    /* Footer: logo, CTA, legal line, centred */
     .site-footer .container {
       display: grid;
-      gap: var(--s3);
+      gap: var(--s4);
       justify-items: center;
       text-align: center;
-    }
-
-    .footer-row {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--s4);
     }
 
     /* the lockup's clear space is symmetric, so no left-alignment offset when centred */
     .site-footer .lockup { margin-left: 0; }
 
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); }
-
-    .footer-links a {
-      color: var(--ink-muted);
-      text-decoration: none;
-      font-size: 13px;
-    }
-
-    .footer-links a:hover { color: var(--sky); }
+    .legal a { color: inherit; text-underline-offset: 2px; }
+    .legal a:hover { color: var(--sky); }
 
     .legal {
       font-size: 12px;
@@ -734,6 +723,61 @@
       color: #5D6B80;
       max-width: 75ch;
     }
+
+    /* ── Below-average group: collapsed accordion ── */
+    .below-acc { margin-top: 90px; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); }
+
+    .below-acc > summary {
+      display: flex;
+      align-items: center;
+      gap: var(--s3);
+      padding: var(--s4) 0;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 26px;
+      color: var(--ink);
+    }
+
+    .below-acc > summary::-webkit-details-marker { display: none; }
+
+    .below-acc > summary::before {
+      content: '+';
+      flex: 0 0 20px;
+      font-weight: 400;
+      font-size: 24px;
+      color: var(--sky);
+      text-align: center;
+    }
+
+    .below-acc[open] > summary::before { content: '\00d7'; }
+    .below-acc > summary:hover { color: var(--sky); }
+    .below-acc > summary:focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
+    .below-acc .tier { padding-bottom: var(--s5); }
+
+    /* Proof screenshots never taller than half a phone screen */
+    .tier-item img { max-height: 50vh; object-fit: cover; object-position: top; }
+
+    /* Large groups show 6 screenshots (8 on wide screens) until "Show all" */
+    .tier-grid.is-collapsed .tier-item.is-extra { display: none; }
+
+    .reach-more { display: none; }
+
+    /* Sticky CTA bar (phones only) */
+    .sticky-cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+      background: rgba(0, 0, 0, 0.92);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .sticky-cta .btn { width: 100%; }
+    .sticky-cta[hidden] { display: none; }
 
     /* ── Entrance: a short fade, no bounce ── */
     .reveal {
@@ -755,11 +799,45 @@
     @media (min-width: 760px) {
       :root { --gutter: 40px; --carousel-h: 240px; }
       .lockup { --lockup-w: 196px; }
+      .sticky-cta { display: none !important; }
+    }
+
+    @media (min-width: 900px) {
+      .tier-grid.is-collapsed .tier-item.is-extra:nth-child(-n+8) { display: block; }
+    }
+
+    /* ── Phones: single column, 16px+ body copy at 1.6 line height ── */
+    @media (max-width: 759px) {
+      body { font-size: 16px; line-height: 1.6; }
+      .lead, .outcome > p, .faq details p, .case-who, .system-close { font-size: 16px; line-height: 1.6; }
+      .moves li { font-size: 16px; }
+      .move-num { line-height: 25.6px; }
+
+      /* reach tiles: static 2-column grid (no carousel), 4 until "Show all" */
+      .carousel { overflow: visible; min-height: 0; -webkit-mask-image: none; mask-image: none; }
+      .carousel-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: auto; transform: none !important; }
+      .carousel-item { width: 100%; height: auto; margin: 0; }
+      .carousel:not(.is-open) .carousel-item:nth-child(n+5) { display: none; }
+      .reach-more { display: flex; justify-content: center; margin-top: var(--s4); }
+      .carousel.is-open + .reach-more { display: none; }
+
+      /* client videos: swipe row, one card at a time */
+      .stories {
+        display: flex;
+        gap: var(--s3);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--gutter);
+        margin: 0 calc(var(--gutter) * -1);
+        padding: 0 var(--gutter) var(--s2);
+        scrollbar-width: none;
+      }
+      .stories::-webkit-scrollbar { display: none; }
+      .story { flex: 0 0 88%; scroll-snap-align: start; }
     }
 
     @media (max-width: 480px) {
       :root { --gutter: 20px; }
-      .lead { font-size: 16px; line-height: 26px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -798,7 +876,7 @@
 
           <h1 class="reveal d2">We make you the <span class="accent">most known doctor</span> in your city.</h1>
 
-          <p class="lead reveal d3">Done-for-you organic content, engineered to make patients choose you over every telehealth clinic and pill mill in your area. Backed by <strong class="accent">3M+ real views in 30 days</strong>, or every dollar back.</p>
+          <p class="lead reveal d3">Done-for-you organic content, engineered to make patients choose you over every telehealth clinic and pill mill in your area.<br>Backed by <strong class="accent">3M+ real views in 30 days</strong>, or every dollar back.</p>
 
         </div>
 
@@ -821,28 +899,17 @@
         <div class="section-head">
           <p class="eyebrow">How it works</p>
           <h2 id="system-title">The Known Doctor System</h2>
-          <p class="lead">Patients don&rsquo;t go to the best doctor. They go to the doctor they trust. And trust is built by watching you explain their exact problem, every day, until you&rsquo;re the obvious choice. Here&rsquo;s the system in three moves.</p>
+          <p class="lead lines"><span class="ln">Patients don&rsquo;t go to the best doctor.</span><span class="ln">They go to the doctor they trust.</span><span class="ln">And trust is built by watching you explain their exact problem, every day.</span><span class="ln">Until you&rsquo;re the obvious choice.</span><span class="ln">Here&rsquo;s the system in three moves.</span></p>
         </div>
 
-        <ol class="steps">
-          <li class="step">
-            <span class="step-num">01</span>
-            <h3>Strategy built for your specialty</h3>
-            <p>We engineer your content strategy around your specialty, built from what&rsquo;s already performed across 1,200+ doctors.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">02</span>
-            <h3>We handle everything</h3>
-            <p>Scripting, filming, editing, captions, posting. You spend about 60 minutes a month on camera, that&rsquo;s it.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">03</span>
-            <h3>Every video compounds</h3>
-            <p>Each one adds another layer of trust, so by the time a viewer needs care, they&rsquo;re not searching for a doctor. They&rsquo;re calling you.</p>
-          </li>
+        <ol class="moves">
+          <li><span class="move-num">01</span>We engineer your strategy from what&rsquo;s worked for 1,200+ doctors.</li>
+          <li><span class="move-num">02</span>We script, film, edit, caption and post. You give about 60 minutes a month.</li>
+          <li><span class="move-num">03</span>Every video compounds trust, so patients call you instead of searching.</li>
         </ol>
 
-        <p class="system-close">While you&rsquo;re building that trust, every telehealth clinic and pill mill in your market is running the same ads, with no face, no authority, and no leverage. <strong>You become the only doctor in your city they feel like they already know.</strong></p>
+        <p class="system-close">Meanwhile, every telehealth clinic and pill mill near you runs the same faceless ads.</p>
+        <p class="system-close system-close--strong">You become the only doctor in your city they feel like they already know.</p>
       </div>
     </section>
 
@@ -858,20 +925,17 @@
         <div class="outcomes">
           <article class="outcome outcome--feature">
             <h3>From viral views to <em>three new clinics.</em></h3>
-            <p>Dr. Ryuza went from 32K to 197K followers in 44 days, pulled over 160 million views, brought in 52 high-quality full-paying patients, raised her rates 35%, and expanded to three clinics across her city. Zero dollars spent on ads.</p>
+            <p class="lines"><span class="ln">Dr. Ryuza grew from 32K to 197K followers in 44 days.</span><span class="ln">Her content pulled over 160 million views.</span><span class="ln">She brought in 52 high-quality, full-paying patients.</span><span class="ln">She raised her rates 35% and expanded to three clinics.</span><span class="ln">Zero dollars spent on ads.</span></p>
             <ul class="chips">
-              <li><strong>32K &rarr; 197K</strong> followers in 44 days</li>
-              <li><strong>160M+</strong> views</li>
+              <li><strong>3</strong> clinics</li>
               <li><strong>52</strong> full-paying patients</li>
               <li>Rates up <strong>35%</strong></li>
-              <li><strong>3</strong> clinics</li>
-              <li><strong>$0</strong> on ads</li>
             </ul>
           </article>
 
           <article class="outcome">
             <h3><em>60% of new patients,</em> from organic alone.</h3>
-            <p>Dr. Diaz started from zero and grew to 201K followers and 80M views in three months. Today, 60% of his new patients come directly from his content. Not referrals. Not ads. His content.</p>
+            <p class="lines"><span class="ln">Dr. Diaz started from zero.</span><span class="ln">He grew to 201K followers and 80M views in three months.</span><span class="ln">Today, 60% of his new patients come from his content.</span><span class="ln">Not referrals. Not ads. His content.</span></p>
             <ul class="chips">
               <li><strong>0 &rarr; 201K</strong> followers</li>
               <li><strong>80M</strong> views in 3 months</li>
@@ -883,14 +947,17 @@
         <p class="eyebrow reach-label">And the reach that made it possible</p>
         <div class="carousel" id="carousel">
           <div class="carousel-track" id="carouselTrack">
-            <img class="carousel-item" src="assets/results/69df93e380b446d0fbafb024-480.webp" srcset="assets/results/69df93e380b446d0fbafb024-300.webp 300w, assets/results/69df93e380b446d0fbafb024-480.webp 480w, assets/results/69df93e380b446d0fbafb024-720.webp 720w, assets/results/69df93e380b446d0fbafb024-900.webp 900w, assets/results/69df93e380b446d0fbafb024-1080.webp 1080w" sizes="(min-width: 760px) 240px, 300px" width="1080" height="1080" alt="Doctor result: from 11K to 296K followers, +340M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e32b7a6ecd79c9509f-480.webp" srcset="assets/results/69df93e32b7a6ecd79c9509f-300.webp 300w, assets/results/69df93e32b7a6ecd79c9509f-480.webp 480w, assets/results/69df93e32b7a6ecd79c9509f-720.webp 720w, assets/results/69df93e32b7a6ecd79c9509f-900.webp 900w, assets/results/69df93e32b7a6ecd79c9509f-1080.webp 1080w" sizes="(min-width: 760px) 240px, 300px" width="1080" height="1080" alt="Doctor result: from 54K to 296K followers, +280M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e3db7c222f7150d194-480.webp" srcset="assets/results/69df93e3db7c222f7150d194-300.webp 300w, assets/results/69df93e3db7c222f7150d194-480.webp 480w, assets/results/69df93e3db7c222f7150d194-720.webp 720w, assets/results/69df93e3db7c222f7150d194-900.webp 900w, assets/results/69df93e3db7c222f7150d194-1080.webp 1080w" sizes="(min-width: 760px) 240px, 300px" width="1080" height="1080" alt="Doctor result: from 234K to 463K followers, +510M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e327c94c7e4e59e77c-480.webp" srcset="assets/results/69df93e327c94c7e4e59e77c-300.webp 300w, assets/results/69df93e327c94c7e4e59e77c-480.webp 480w, assets/results/69df93e327c94c7e4e59e77c-720.webp 720w, assets/results/69df93e327c94c7e4e59e77c-900.webp 900w, assets/results/69df93e327c94c7e4e59e77c-1080.webp 1080w" sizes="(min-width: 760px) 240px, 300px" width="1080" height="1080" alt="Doctor result: from 0 to 142K followers, +240M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e306cfeed5500fbe2f-480.webp" srcset="assets/results/69df93e306cfeed5500fbe2f-300.webp 300w, assets/results/69df93e306cfeed5500fbe2f-480.webp 480w, assets/results/69df93e306cfeed5500fbe2f-720.webp 720w, assets/results/69df93e306cfeed5500fbe2f-900.webp 900w, assets/results/69df93e306cfeed5500fbe2f-1080.webp 1080w" sizes="(min-width: 760px) 240px, 300px" width="1080" height="1080" alt="Doctor result: from 0 to 1.4M followers, +850M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e3acdf45d673debf39-480.webp" srcset="assets/results/69df93e3acdf45d673debf39-300.webp 300w, assets/results/69df93e3acdf45d673debf39-480.webp 480w, assets/results/69df93e3acdf45d673debf39-720.webp 720w, assets/results/69df93e3acdf45d673debf39-900.webp 900w, assets/results/69df93e3acdf45d673debf39-1080.webp 1080w" sizes="(min-width: 760px) 240px, 300px" width="1080" height="1080" alt="Doctor result: from 30K to 664K followers, +560M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e32b7a6ecd79c9509e-480.webp" srcset="assets/results/69df93e32b7a6ecd79c9509e-300.webp 300w, assets/results/69df93e32b7a6ecd79c9509e-480.webp 480w, assets/results/69df93e32b7a6ecd79c9509e-720.webp 720w, assets/results/69df93e32b7a6ecd79c9509e-900.webp 900w, assets/results/69df93e32b7a6ecd79c9509e-1080.webp 1080w" sizes="(min-width: 760px) 240px, 300px" width="1080" height="1080" alt="Doctor result: from 780 to 223K followers, +310M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e380b446d0fbafb024-480.webp" srcset="assets/results/69df93e380b446d0fbafb024-300.webp 300w, assets/results/69df93e380b446d0fbafb024-480.webp 480w, assets/results/69df93e380b446d0fbafb024-720.webp 720w, assets/results/69df93e380b446d0fbafb024-900.webp 900w, assets/results/69df93e380b446d0fbafb024-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 11K to 296K followers, +340M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e32b7a6ecd79c9509f-480.webp" srcset="assets/results/69df93e32b7a6ecd79c9509f-300.webp 300w, assets/results/69df93e32b7a6ecd79c9509f-480.webp 480w, assets/results/69df93e32b7a6ecd79c9509f-720.webp 720w, assets/results/69df93e32b7a6ecd79c9509f-900.webp 900w, assets/results/69df93e32b7a6ecd79c9509f-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 54K to 296K followers, +280M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e3db7c222f7150d194-480.webp" srcset="assets/results/69df93e3db7c222f7150d194-300.webp 300w, assets/results/69df93e3db7c222f7150d194-480.webp 480w, assets/results/69df93e3db7c222f7150d194-720.webp 720w, assets/results/69df93e3db7c222f7150d194-900.webp 900w, assets/results/69df93e3db7c222f7150d194-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 234K to 463K followers, +510M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e327c94c7e4e59e77c-480.webp" srcset="assets/results/69df93e327c94c7e4e59e77c-300.webp 300w, assets/results/69df93e327c94c7e4e59e77c-480.webp 480w, assets/results/69df93e327c94c7e4e59e77c-720.webp 720w, assets/results/69df93e327c94c7e4e59e77c-900.webp 900w, assets/results/69df93e327c94c7e4e59e77c-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 0 to 142K followers, +240M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e306cfeed5500fbe2f-480.webp" srcset="assets/results/69df93e306cfeed5500fbe2f-300.webp 300w, assets/results/69df93e306cfeed5500fbe2f-480.webp 480w, assets/results/69df93e306cfeed5500fbe2f-720.webp 720w, assets/results/69df93e306cfeed5500fbe2f-900.webp 900w, assets/results/69df93e306cfeed5500fbe2f-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 0 to 1.4M followers, +850M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e3acdf45d673debf39-480.webp" srcset="assets/results/69df93e3acdf45d673debf39-300.webp 300w, assets/results/69df93e3acdf45d673debf39-480.webp 480w, assets/results/69df93e3acdf45d673debf39-720.webp 720w, assets/results/69df93e3acdf45d673debf39-900.webp 900w, assets/results/69df93e3acdf45d673debf39-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 30K to 664K followers, +560M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e32b7a6ecd79c9509e-480.webp" srcset="assets/results/69df93e32b7a6ecd79c9509e-300.webp 300w, assets/results/69df93e32b7a6ecd79c9509e-480.webp 480w, assets/results/69df93e32b7a6ecd79c9509e-720.webp 720w, assets/results/69df93e32b7a6ecd79c9509e-900.webp 900w, assets/results/69df93e32b7a6ecd79c9509e-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 780 to 223K followers, +310M views" loading="lazy" decoding="async" />
           </div>
+        </div>
+        <div class="reach-more">
+          <button type="button" class="tier-more-btn" id="reachMore" aria-controls="carousel" aria-expanded="false">Show all 7 doctor results</button>
         </div>
       </div>
     </section>
@@ -903,9 +970,8 @@
           <h2 id="stories-title">More real clients. Real results.</h2>
         </div>
 
-        <!-- Wistia player library (shared by the three client videos below) -->
-        <script src="https://fast.wistia.com/player.js" async></script>
-        <div class="stories">
+        <!-- Wistia player + embeds are loaded by the script below once this row nears the viewport -->
+        <div class="stories" id="stories">
           <article class="story">
             <div>
               <h3><em>36M+</em> organic views driving ideal clients</h3>
@@ -917,7 +983,7 @@
               </ul>
             </div>
             <div class="story-media">
-              <script src="https://fast.wistia.com/embed/megoi5w99b.js" async type="module"></script><style>wistia-player[media-id='megoi5w99b']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/megoi5w99b/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="megoi5w99b" aspect="0.5625" aria-label="Julie's story"></wistia-player>
+              <style>wistia-player[media-id='megoi5w99b']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/megoi5w99b/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="megoi5w99b" aspect="0.5625" aria-label="Julie's story"></wistia-player>
             </div>
           </article>
 
@@ -932,7 +998,7 @@
               </ul>
             </div>
             <div class="story-media">
-              <script src="https://fast.wistia.com/embed/8wc3lrrvha.js" async type="module"></script><style>wistia-player[media-id='8wc3lrrvha']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/8wc3lrrvha/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="8wc3lrrvha" aspect="0.5625" aria-label="Rohit's story"></wistia-player>
+              <style>wistia-player[media-id='8wc3lrrvha']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/8wc3lrrvha/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="8wc3lrrvha" aspect="0.5625" aria-label="Rohit's story"></wistia-player>
             </div>
           </article>
 
@@ -947,7 +1013,7 @@
               </ul>
             </div>
             <div class="story-media">
-              <script src="https://fast.wistia.com/embed/hvuuhgtrkx.js" async type="module"></script><style>wistia-player[media-id='hvuuhgtrkx']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/hvuuhgtrkx/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="hvuuhgtrkx" aspect="0.5625" aria-label="Mahreen's story"></wistia-player>
+              <style>wistia-player[media-id='hvuuhgtrkx']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/hvuuhgtrkx/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style> <wistia-player media-id="hvuuhgtrkx" aspect="0.5625" aria-label="Mahreen's story"></wistia-player>
             </div>
           </article>
         </div>
@@ -971,31 +1037,31 @@
         <div class="faq">
           <details open>
             <summary>What do you do?</summary>
-            <p>We create and run organic short-form content for doctors and medical practices, done for you. It is the content system behind 1,200+ doctors and 9B+ organic views.</p>
+            <p class="lines"><span class="ln">Done-for-you organic content for doctors.</span><span class="ln">The system behind 1,200+ doctors and 9B+ organic views.</span></p>
           </details>
           <details>
             <summary>How do views get me more patients?</summary>
-            <p>Every view is someone watching you explain a problem they have. Patients book doctors they already know and trust, and watching you over and over is how that trust builds. Each video adds to it, so by the time viewers need care, they already feel they know you and come to you instead of searching for someone new. More views means more people who already trust you, and those people turn into more enquiries and booked patients.</p>
+            <p class="lines"><span class="ln">Patients book doctors they already trust.</span><span class="ln">Every video builds that trust.</span><span class="ln">More views, more booked patients.</span></p>
           </details>
           <details>
             <summary>Why not just run ads like everyone else?</summary>
-            <p>Because your competitors already are, and patients have learned to scroll past them. Ads rent attention. Content owns it. Every video we publish is an asset that keeps working for your practice long after it&rsquo;s posted, and it costs you nothing per view. That&rsquo;s why the doctors winning right now are the ones patients feel like they know before they ever walk in.</p>
+            <p class="lines"><span class="ln">Patients scroll past ads.</span><span class="ln">Ads rent attention. Content owns it.</span><span class="ln">Each video keeps working, at no cost per view.</span></p>
           </details>
           <details>
             <summary>How do I know this will work for me?</summary>
-            <p>Complete the qualification at the top of this page. If your practice qualifies, you book a 45-minute strategy call where we look at your specialty, your goals and your current content. You leave with a 30-day plan either way, and if we don&rsquo;t think this will work for your practice, we&rsquo;ll tell you.</p>
+            <p class="lines"><span class="ln">Complete the qualification above.</span><span class="ln">We review your practice on a 45-minute call.</span><span class="ln">You leave with a 30-day plan either way.</span></p>
           </details>
           <details>
             <summary>How does the guarantee work?</summary>
-            <p>If you don&rsquo;t get 3M+ real views in 30 days, you get every dollar back. The 3M in 30 days guarantee is reserved for practices that meet our qualification criteria, and we confirm yours on the call before anything is signed. Conditions apply, and we walk you through them.</p>
+            <p class="lines"><span class="ln">3M+ real views in 30 days, or every dollar back.</span><span class="ln">Qualified practices only. Terms confirmed on your call before you sign.</span></p>
           </details>
           <details>
             <summary>What makes this different from the other options?</summary>
-            <p>It is done for you and built for doctors. We work from what has already performed across 1,200+ doctors and 9B+ organic views, and tailor it to your specialty, so you aren&rsquo;t guessing at what to post or learning to edit.</p>
+            <p class="lines"><span class="ln">Done for you and built for doctors.</span><span class="ln">Tailored to your specialty from what&rsquo;s worked for 1,200+ doctors.</span></p>
           </details>
           <details>
             <summary>What do I need to do next?</summary>
-            <p>Complete the qualification at the top of this page. Approved practices schedule directly with our team. <a href="#qualify" data-scroll-to="qualify">Go to the qualification</a>.</p>
+            <p class="lines"><span class="ln">Complete the qualification above.</span><span class="ln">Approved practices schedule with our team.</span><span class="ln"><a href="#qualify" data-scroll-to="qualify">Go to the qualification</a></span></p>
           </details>
         </div>
       </div>
@@ -1007,7 +1073,7 @@
         <div class="section-head">
           <p class="eyebrow">More results</p>
           <h2 id="proof-title">Every result, sorted</h2>
-          <p class="lead">50+ client screenshots, in three groups by the biggest number each one shows. The groups compare these results with each other.</p>
+          <p class="lead">50+ client screenshots, in three groups by the biggest number each one shows.<br>The groups compare these results with each other.</p>
         </div>
         <ul class="tier-nav" aria-label="Result groups">
           <li><a href="#tier-winners" data-scroll-to="tier-winners">Cherry-picked winners</a></li>
@@ -1047,51 +1113,51 @@
               <p class="tier-cap">19.6M views on one reel</p>
               <img src="assets/proof/67b2d7b92de3ab40909d3514-540.webp" srcset="assets/proof/67b2d7b92de3ab40909d3514-360.webp 360w, assets/proof/67b2d7b92de3ab40909d3514-540.webp 540w, assets/proof/67b2d7b92de3ab40909d3514-720.webp 720w, assets/proof/67b2d7b92de3ab40909d3514-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @evandrosilvarodrig with 19.6 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item">
+            <li class="tier-item is-extra">
               <p class="tier-cap">19.4M views in one month</p>
               <img src="assets/proof/696faa9bd4fb9005fe818dce-540.webp" srcset="assets/proof/696faa9bd4fb9005fe818dce-360.webp 360w, assets/proof/696faa9bd4fb9005fe818dce-540.webp 540w, assets/proof/696faa9bd4fb9005fe818dce-720.webp 720w, assets/proof/696faa9bd4fb9005fe818dce-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Monthly performance report for Karak with Mahreen: 19,369,582 views in one month" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item">
+            <li class="tier-item is-extra">
               <p class="tier-cap">18.5M views on one reel</p>
               <img src="assets/proof/67b2d7b92aa0e94648efb042-540.webp" srcset="assets/proof/67b2d7b92aa0e94648efb042-360.webp 360w, assets/proof/67b2d7b92aa0e94648efb042-540.webp 540w, assets/proof/67b2d7b92aa0e94648efb042-720.webp 720w, assets/proof/67b2d7b92aa0e94648efb042-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @doctorhasia with 18.5 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">16.5M views on one reel</p>
               <img src="assets/proof/67b2d7b92de3abc1269d3515-540.webp" srcset="assets/proof/67b2d7b92de3abc1269d3515-360.webp 360w, assets/proof/67b2d7b92de3abc1269d3515-540.webp 540w, assets/proof/67b2d7b92de3abc1269d3515-720.webp 720w, assets/proof/67b2d7b92de3abc1269d3515-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @ryuzagoncalves with 16.5 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">15.8M views on one reel</p>
               <img src="assets/proof/67b2d7b92aa0e952c3efb040-540.webp" srcset="assets/proof/67b2d7b92aa0e952c3efb040-360.webp 360w, assets/proof/67b2d7b92aa0e952c3efb040-540.webp 540w, assets/proof/67b2d7b92aa0e952c3efb040-720.webp 720w, assets/proof/67b2d7b92aa0e952c3efb040-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @evandrosilvarodrig with 15.8 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">14.7M views on one reel</p>
               <img src="assets/proof/67b2d7b911feb93fc0d40450-540.webp" srcset="assets/proof/67b2d7b911feb93fc0d40450-360.webp 360w, assets/proof/67b2d7b911feb93fc0d40450-540.webp 540w, assets/proof/67b2d7b911feb93fc0d40450-720.webp 720w, assets/proof/67b2d7b911feb93fc0d40450-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @doctorhasia with 14.7 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">14.1M views on one reel</p>
               <img src="assets/proof/67b2d7b92de3ab01559d3519-540.webp" srcset="assets/proof/67b2d7b92de3ab01559d3519-360.webp 360w, assets/proof/67b2d7b92de3ab01559d3519-540.webp 540w, assets/proof/67b2d7b92de3ab01559d3519-720.webp 720w, assets/proof/67b2d7b92de3ab01559d3519-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by Karak with Mahreen with 14.1 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">12.8M views on one reel</p>
               <img src="assets/proof/67b2d7b911feb9f51cd4044e-540.webp" srcset="assets/proof/67b2d7b911feb9f51cd4044e-360.webp 360w, assets/proof/67b2d7b911feb9f51cd4044e-540.webp 540w, assets/proof/67b2d7b911feb9f51cd4044e-720.webp 720w, assets/proof/67b2d7b911feb9f51cd4044e-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @ryuzagoncalves with 12.8 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">12.3M views on one reel</p>
               <img src="assets/proof/67b2d7b92aa0e9950defb03f-540.webp" srcset="assets/proof/67b2d7b92aa0e9950defb03f-360.webp 360w, assets/proof/67b2d7b92aa0e9950defb03f-540.webp 540w, assets/proof/67b2d7b92aa0e9950defb03f-720.webp 720w, assets/proof/67b2d7b92aa0e9950defb03f-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @ryuzagoncalves with 12.3 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">12.1M views on one reel</p>
               <img src="assets/proof/67b2d7b911feb94ac5d4044d-540.webp" srcset="assets/proof/67b2d7b911feb94ac5d4044d-360.webp 360w, assets/proof/67b2d7b911feb94ac5d4044d-540.webp 540w, assets/proof/67b2d7b911feb94ac5d4044d-720.webp 720w, assets/proof/67b2d7b911feb94ac5d4044d-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @therapywith_aditivc with 12.1 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">11.6M views on one reel</p>
               <img src="assets/proof/67b2d7b970fcfe2dac265efc-540.webp" srcset="assets/proof/67b2d7b970fcfe2dac265efc-360.webp 360w, assets/proof/67b2d7b970fcfe2dac265efc-540.webp 540w, assets/proof/67b2d7b970fcfe2dac265efc-720.webp 720w, assets/proof/67b2d7b970fcfe2dac265efc-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by Jéssica Barros with 11.6 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">10.2M views on one reel</p>
               <img src="assets/proof/67b2d7b92aa0e9e2e9efb03e-540.webp" srcset="assets/proof/67b2d7b92aa0e9e2e9efb03e-360.webp 360w, assets/proof/67b2d7b92aa0e9e2e9efb03e-540.webp 540w, assets/proof/67b2d7b92aa0e9e2e9efb03e-720.webp 720w, assets/proof/67b2d7b92aa0e9e2e9efb03e-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @doctorhasia with 10.2 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">10.1M views on one reel</p>
               <img src="assets/proof/67b2d7b970fcfe6457265efa-540.webp" srcset="assets/proof/67b2d7b970fcfe6457265efa-360.webp 360w, assets/proof/67b2d7b970fcfe6457265efa-540.webp 540w, assets/proof/67b2d7b970fcfe6457265efa-720.webp 720w, assets/proof/67b2d7b970fcfe6457265efa-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @marcosfreitas with 10.1 million views" loading="lazy" decoding="async" />
             </li>
@@ -1133,71 +1199,71 @@
               <p class="tier-cap">9M views on one reel</p>
               <img src="assets/proof/67b2d7b970fcfea762265ef9-540.webp" srcset="assets/proof/67b2d7b970fcfea762265ef9-360.webp 360w, assets/proof/67b2d7b970fcfea762265ef9-540.webp 540w, assets/proof/67b2d7b970fcfea762265ef9-720.webp 720w, assets/proof/67b2d7b970fcfea762265ef9-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @therapywith_aditivc with 9 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item">
+            <li class="tier-item is-extra">
               <p class="tier-cap">8M views on one reel</p>
               <img src="assets/proof/67b2d7b92de3ab37689d3516-540.webp" srcset="assets/proof/67b2d7b92de3ab37689d3516-360.webp 360w, assets/proof/67b2d7b92de3ab37689d3516-540.webp 540w, assets/proof/67b2d7b92de3ab37689d3516-720.webp 720w, assets/proof/67b2d7b92de3ab37689d3516-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @noonanafousi with 8 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item">
+            <li class="tier-item is-extra">
               <p class="tier-cap">7.9M views on one reel</p>
               <img src="assets/proof/67b2d7b92aa0e900b6efb03d-540.webp" srcset="assets/proof/67b2d7b92aa0e900b6efb03d-360.webp 360w, assets/proof/67b2d7b92aa0e900b6efb03d-540.webp 540w, assets/proof/67b2d7b92aa0e900b6efb03d-720.webp 720w, assets/proof/67b2d7b92aa0e900b6efb03d-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @vanessalles with 7.9 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">7.8M views on one reel</p>
               <img src="assets/proof/67b2d7b92aa0e93f19efb041-540.webp" srcset="assets/proof/67b2d7b92aa0e93f19efb041-360.webp 360w, assets/proof/67b2d7b92aa0e93f19efb041-540.webp 540w, assets/proof/67b2d7b92aa0e93f19efb041-720.webp 720w, assets/proof/67b2d7b92aa0e93f19efb041-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @karakwithmahreen with 7.8 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">7.5M views on one reel</p>
               <img src="assets/proof/67b2d7b8afe6aed4f6aa8858-540.webp" srcset="assets/proof/67b2d7b8afe6aed4f6aa8858-360.webp 360w, assets/proof/67b2d7b8afe6aed4f6aa8858-540.webp 540w, assets/proof/67b2d7b8afe6aed4f6aa8858-720.webp 720w, assets/proof/67b2d7b8afe6aed4f6aa8858-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by Jéssica Barros with 7.5 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">6.3M views on one reel</p>
               <img src="assets/proof/67b2d7b92aa0e943e6efb03c-540.webp" srcset="assets/proof/67b2d7b92aa0e943e6efb03c-360.webp 360w, assets/proof/67b2d7b92aa0e943e6efb03c-540.webp 540w, assets/proof/67b2d7b92aa0e943e6efb03c-720.webp 720w, assets/proof/67b2d7b92aa0e943e6efb03c-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by Karak with Mahreen with 6.3 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">6.3M views on one reel</p>
               <img src="assets/proof/67b2d7b92aa0e96ac8efb03b-540.webp" srcset="assets/proof/67b2d7b92aa0e96ac8efb03b-360.webp 360w, assets/proof/67b2d7b92aa0e96ac8efb03b-540.webp 540w, assets/proof/67b2d7b92aa0e96ac8efb03b-720.webp 720w, assets/proof/67b2d7b92aa0e96ac8efb03b-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @noonanafousi with 6.3 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">5.1M views on one reel</p>
               <img src="assets/proof/67b2d7b811feb954bdd4044c-540.webp" srcset="assets/proof/67b2d7b811feb954bdd4044c-360.webp 360w, assets/proof/67b2d7b811feb954bdd4044c-540.webp 540w, assets/proof/67b2d7b811feb954bdd4044c-720.webp 720w, assets/proof/67b2d7b811feb954bdd4044c-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by @vanessalles with 5.1 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">4.2M views on one reel</p>
               <img src="assets/proof/67b2d7b92de3abe3bd9d351a-540.webp" srcset="assets/proof/67b2d7b92de3abe3bd9d351a-360.webp 360w, assets/proof/67b2d7b92de3abe3bd9d351a-540.webp 540w, assets/proof/67b2d7b92de3abe3bd9d351a-720.webp 720w, assets/proof/67b2d7b92de3abe3bd9d351a-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by Natassia with 4.2 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">2.7M views on one reel</p>
               <img src="assets/proof/67b2d7b9afe6ae0279aa8859-540.webp" srcset="assets/proof/67b2d7b9afe6ae0279aa8859-360.webp 360w, assets/proof/67b2d7b9afe6ae0279aa8859-540.webp 540w, assets/proof/67b2d7b9afe6ae0279aa8859-720.webp 720w, assets/proof/67b2d7b9afe6ae0279aa8859-1080.webp 1080w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1080" height="1920" alt="Reel by Natassia with 2.7 million views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">2.3M views on one clip</p>
               <img src="assets/proof/696faa9beb392b4659fed3e1-540.webp" srcset="assets/proof/696faa9beb392b4659fed3e1-360.webp 360w, assets/proof/696faa9beb392b4659fed3e1-540.webp 540w, assets/proof/696faa9beb392b4659fed3e1-720.webp 720w, assets/proof/696faa9beb392b4659fed3e1-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Client team update: &quot;Our recent clip hit 2.3 million views on Instagram&quot;" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">1.6M views on one reel</p>
               <img src="assets/proof/696faa9b4a64648261c6e42f-540.webp" srcset="assets/proof/696faa9b4a64648261c6e42f-360.webp 360w, assets/proof/696faa9b4a64648261c6e42f-540.webp 540w, assets/proof/696faa9b4a64648261c6e42f-720.webp 720w, assets/proof/696faa9b4a64648261c6e42f-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat sharing Instagram reel insights: 1,638,359 views on a single reel" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">1.3M views on one video</p>
               <img src="assets/proof/696faa9b4a6464ce7ac6e42d-540.webp" srcset="assets/proof/696faa9b4a6464ce7ac6e42d-360.webp 360w, assets/proof/696faa9b4a6464ce7ac6e42d-540.webp 540w, assets/proof/696faa9b4a6464ce7ac6e42d-720.webp 720w, assets/proof/696faa9b4a6464ce7ac6e42d-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat with Mahreen&#x27;s team: YouTube grid with a 1.3M-view video circled, &quot;Millions on YouTube as well&quot;" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">1.3M views on one clip</p>
               <img src="assets/proof/696faa9bd4fb906b16818dcd-540.webp" srcset="assets/proof/696faa9bd4fb906b16818dcd-360.webp 360w, assets/proof/696faa9bd4fb906b16818dcd-540.webp 540w, assets/proof/696faa9bd4fb906b16818dcd-720.webp 720w, assets/proof/696faa9bd4fb906b16818dcd-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Nurture2Sleep group chat celebrating Julie&#x27;s clip reaching 1.3M views on TikTok" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">1.2M views on one clip</p>
               <img src="assets/proof/696faa9b15885e14a5f6fec1-540.webp" srcset="assets/proof/696faa9b15885e14a5f6fec1-360.webp 360w, assets/proof/696faa9b15885e14a5f6fec1-540.webp 540w, assets/proof/696faa9b15885e14a5f6fec1-720.webp 720w, assets/proof/696faa9b15885e14a5f6fec1-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat with Natassia and her TikTok profile: a clip at &quot;1.2 million, and on Monday we were at 900K&quot;" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">1.16M views on one Short</p>
               <img src="assets/proof/696faa9b0e12abae96d65f31-540.webp" srcset="assets/proof/696faa9b0e12abae96d65f31-360.webp 360w, assets/proof/696faa9b0e12abae96d65f31-540.webp 540w, assets/proof/696faa9b0e12abae96d65f31-720.webp 720w, assets/proof/696faa9b0e12abae96d65f31-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat with Rohit sharing YouTube Shorts stats: 1,160,148 views, +322,608 in the last 48 hours" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">1M views on one clip</p>
               <img src="assets/proof/696faa9b4a6464b67dc6e42e-540.webp" srcset="assets/proof/696faa9b4a6464b67dc6e42e-360.webp 360w, assets/proof/696faa9b4a6464b67dc6e42e-540.webp 540w, assets/proof/696faa9b4a6464b67dc6e42e-720.webp 720w, assets/proof/696faa9b4a6464b67dc6e42e-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Group chat: &quot;Erim&#x27;s clip hit a million&quot;, with the Punjabi Pride clip at 1M views" loading="lazy" decoding="async" />
             </li>
-            <li class="tier-item" hidden>
+            <li class="tier-item is-extra">
               <p class="tier-cap">1M views on one clip</p>
               <img src="assets/proof/696faa9beb392b8803fed3dd-540.webp" srcset="assets/proof/696faa9beb392b8803fed3dd-360.webp 360w, assets/proof/696faa9beb392b8803fed3dd-540.webp 540w, assets/proof/696faa9beb392b8803fed3dd-720.webp 720w, assets/proof/696faa9beb392b8803fed3dd-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat with Dr. Niya after her first clip passed 1M views: &quot;Never expected it to go this viral&quot;" loading="lazy" decoding="async" />
             </li>
@@ -1207,52 +1273,58 @@
           </div>
         </section>
 
-        <section class="tier" id="tier-below" aria-labelledby="tier-below-title">
-          <div class="tier-head">
-            <p class="tier-eyebrow">Group 3 of 3</p>
-            <h3 id="tier-below-title">Below-average results</h3>
-            <span class="tier-tag">9 results</span>
-            <p class="tier-desc">Under 1M views on one video, or a follower milestone.</p>
-          </div>
-          <ul class="tier-grid" id="tier-below-grid">
-            <li class="tier-item">
-              <p class="tier-cap">887K YouTube channel views</p>
-              <img src="assets/proof/696faa9b7b1aed8e82237b5d-540.webp" srcset="assets/proof/696faa9b7b1aed8e82237b5d-360.webp 360w, assets/proof/696faa9b7b1aed8e82237b5d-540.webp 540w, assets/proof/696faa9b7b1aed8e82237b5d-720.webp 720w, assets/proof/696faa9b7b1aed8e82237b5d-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Message from Weverton: from zero to nearly 1 million YouTube views, with qualified leads from the channel" loading="lazy" decoding="async" />
-            </li>
-            <li class="tier-item">
-              <p class="tier-cap">607K views on one reel</p>
-              <img src="assets/proof/696faa9b193b56731c7be105-540.webp" srcset="assets/proof/696faa9b193b56731c7be105-360.webp 360w, assets/proof/696faa9b193b56731c7be105-540.webp 540w, assets/proof/696faa9b193b56731c7be105-720.webp 720w, assets/proof/696faa9b193b56731c7be105-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat with Mahreen: Instagram grid with a 607K-view reel circled, &quot;omg this is doing great&quot;" loading="lazy" decoding="async" />
-            </li>
-            <li class="tier-item">
-              <p class="tier-cap">300K views on one video</p>
-              <img src="assets/proof/696faa9bd4fb905e9d818dcf-540.webp" srcset="assets/proof/696faa9bd4fb905e9d818dcf-360.webp 360w, assets/proof/696faa9bd4fb905e9d818dcf-540.webp 540w, assets/proof/696faa9bd4fb905e9d818dcf-720.webp 720w, assets/proof/696faa9bd4fb905e9d818dcf-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat with Mahreen: &quot;Omg the video is at 300K on TikTok&quot;" loading="lazy" decoding="async" />
-            </li>
-            <li class="tier-item">
-              <p class="tier-cap">294K views on one clip</p>
-              <img src="assets/proof/696faa9b4a6464c326c6e430-540.webp" srcset="assets/proof/696faa9b4a6464c326c6e430-360.webp 360w, assets/proof/696faa9b4a6464c326c6e430-540.webp 540w, assets/proof/696faa9b4a6464c326c6e430-720.webp 720w, assets/proof/696faa9b4a6464c326c6e430-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Team update in a client group chat: 294K views on the second clip" loading="lazy" decoding="async" />
-            </li>
-            <li class="tier-item">
-              <p class="tier-cap">About 200K views on one video</p>
-              <img src="assets/proof/696faa9b0e12ab6e16d65f32-540.webp" srcset="assets/proof/696faa9b0e12ab6e16d65f32-360.webp 360w, assets/proof/696faa9b0e12ab6e16d65f32-540.webp 540w, assets/proof/696faa9b0e12ab6e16d65f32-720.webp 720w, assets/proof/696faa9b0e12ab6e16d65f32-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Client group chat: &quot;We got almost 200k views for the video we posted yesterday on TikTok&quot;" loading="lazy" decoding="async" />
-            </li>
-            <li class="tier-item">
-              <p class="tier-cap">116K followers across accounts</p>
-              <img src="assets/proof/696faa9b7b1aed8568237b4b-540.webp" srcset="assets/proof/696faa9b7b1aed8568237b4b-360.webp 360w, assets/proof/696faa9b7b1aed8568237b4b-540.webp 540w, assets/proof/696faa9b7b1aed8568237b4b-720.webp 720w, assets/proof/696faa9b7b1aed8568237b4b-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Client update: close to 60K on Facebook and 116K combined followers across all accounts" loading="lazy" decoding="async" />
-            </li>
-            <li class="tier-item">
-              <p class="tier-cap">100K TikTok followers</p>
-              <img src="assets/proof/696faa9b4a64643e83c6e431-540.webp" srcset="assets/proof/696faa9b4a64643e83c6e431-360.webp 360w, assets/proof/696faa9b4a64643e83c6e431-540.webp 540w, assets/proof/696faa9b4a64643e83c6e431-720.webp 720w, assets/proof/696faa9b4a64643e83c6e431-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Group chat celebrating Karak with Mahreen reaching 100K followers on TikTok" loading="lazy" decoding="async" />
-            </li>
-            <li class="tier-item">
-              <p class="tier-cap">Close to 100K followers</p>
-              <img src="assets/proof/696faa9b4a646454f9c6e433-540.webp" srcset="assets/proof/696faa9b4a646454f9c6e433-360.webp 360w, assets/proof/696faa9b4a646454f9c6e433-540.webp 540w, assets/proof/696faa9b4a646454f9c6e433-720.webp 720w, assets/proof/696faa9b4a646454f9c6e433-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Group chat with Dr. Hasia: &quot;I think I&#x27;ll be on 100k by the end of the week&quot;" loading="lazy" decoding="async" />
-            </li>
-            <li class="tier-item">
-              <p class="tier-cap">34.2K views in 30 days</p>
-              <img src="assets/proof/696faa9b7b1aed22ad237b5e-540.webp" srcset="assets/proof/696faa9b7b1aed22ad237b5e-360.webp 360w, assets/proof/696faa9b7b1aed22ad237b5e-540.webp 540w, assets/proof/696faa9b7b1aed22ad237b5e-720.webp 720w, assets/proof/696faa9b7b1aed22ad237b5e-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Group chat congratulating Biljana Markova, with her Instagram profile and recent reels" loading="lazy" decoding="async" />
-            </li>
-          </ul>
-        </section>
+        <details class="below-acc" id="belowAcc">
+          <summary>See results that underperformed too</summary>
+          <section class="tier" id="tier-below" aria-labelledby="tier-below-title">
+            <div class="tier-head">
+              <p class="tier-eyebrow">Group 3 of 3</p>
+              <h3 id="tier-below-title">Below-average results</h3>
+              <span class="tier-tag">9 results</span>
+              <p class="tier-desc">Under 1M views on one video, or a follower milestone.</p>
+            </div>
+            <ul class="tier-grid is-collapsed" id="tier-below-grid">
+              <li class="tier-item">
+                <p class="tier-cap">887K YouTube channel views</p>
+                <img src="assets/proof/696faa9b7b1aed8e82237b5d-540.webp" srcset="assets/proof/696faa9b7b1aed8e82237b5d-360.webp 360w, assets/proof/696faa9b7b1aed8e82237b5d-540.webp 540w, assets/proof/696faa9b7b1aed8e82237b5d-720.webp 720w, assets/proof/696faa9b7b1aed8e82237b5d-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Message from Weverton: from zero to nearly 1 million YouTube views, with qualified leads from the channel" loading="lazy" decoding="async" />
+              </li>
+              <li class="tier-item">
+                <p class="tier-cap">607K views on one reel</p>
+                <img src="assets/proof/696faa9b193b56731c7be105-540.webp" srcset="assets/proof/696faa9b193b56731c7be105-360.webp 360w, assets/proof/696faa9b193b56731c7be105-540.webp 540w, assets/proof/696faa9b193b56731c7be105-720.webp 720w, assets/proof/696faa9b193b56731c7be105-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat with Mahreen: Instagram grid with a 607K-view reel circled, &quot;omg this is doing great&quot;" loading="lazy" decoding="async" />
+              </li>
+              <li class="tier-item">
+                <p class="tier-cap">300K views on one video</p>
+                <img src="assets/proof/696faa9bd4fb905e9d818dcf-540.webp" srcset="assets/proof/696faa9bd4fb905e9d818dcf-360.webp 360w, assets/proof/696faa9bd4fb905e9d818dcf-540.webp 540w, assets/proof/696faa9bd4fb905e9d818dcf-720.webp 720w, assets/proof/696faa9bd4fb905e9d818dcf-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Chat with Mahreen: &quot;Omg the video is at 300K on TikTok&quot;" loading="lazy" decoding="async" />
+              </li>
+              <li class="tier-item">
+                <p class="tier-cap">294K views on one clip</p>
+                <img src="assets/proof/696faa9b4a6464c326c6e430-540.webp" srcset="assets/proof/696faa9b4a6464c326c6e430-360.webp 360w, assets/proof/696faa9b4a6464c326c6e430-540.webp 540w, assets/proof/696faa9b4a6464c326c6e430-720.webp 720w, assets/proof/696faa9b4a6464c326c6e430-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Team update in a client group chat: 294K views on the second clip" loading="lazy" decoding="async" />
+              </li>
+              <li class="tier-item">
+                <p class="tier-cap">About 200K views on one video</p>
+                <img src="assets/proof/696faa9b0e12ab6e16d65f32-540.webp" srcset="assets/proof/696faa9b0e12ab6e16d65f32-360.webp 360w, assets/proof/696faa9b0e12ab6e16d65f32-540.webp 540w, assets/proof/696faa9b0e12ab6e16d65f32-720.webp 720w, assets/proof/696faa9b0e12ab6e16d65f32-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Client group chat: &quot;We got almost 200k views for the video we posted yesterday on TikTok&quot;" loading="lazy" decoding="async" />
+              </li>
+              <li class="tier-item">
+                <p class="tier-cap">116K followers across accounts</p>
+                <img src="assets/proof/696faa9b7b1aed8568237b4b-540.webp" srcset="assets/proof/696faa9b7b1aed8568237b4b-360.webp 360w, assets/proof/696faa9b7b1aed8568237b4b-540.webp 540w, assets/proof/696faa9b7b1aed8568237b4b-720.webp 720w, assets/proof/696faa9b7b1aed8568237b4b-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Client update: close to 60K on Facebook and 116K combined followers across all accounts" loading="lazy" decoding="async" />
+              </li>
+              <li class="tier-item is-extra">
+                <p class="tier-cap">100K TikTok followers</p>
+                <img src="assets/proof/696faa9b4a64643e83c6e431-540.webp" srcset="assets/proof/696faa9b4a64643e83c6e431-360.webp 360w, assets/proof/696faa9b4a64643e83c6e431-540.webp 540w, assets/proof/696faa9b4a64643e83c6e431-720.webp 720w, assets/proof/696faa9b4a64643e83c6e431-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Group chat celebrating Karak with Mahreen reaching 100K followers on TikTok" loading="lazy" decoding="async" />
+              </li>
+              <li class="tier-item is-extra">
+                <p class="tier-cap">Close to 100K followers</p>
+                <img src="assets/proof/696faa9b4a646454f9c6e433-540.webp" srcset="assets/proof/696faa9b4a646454f9c6e433-360.webp 360w, assets/proof/696faa9b4a646454f9c6e433-540.webp 540w, assets/proof/696faa9b4a646454f9c6e433-720.webp 720w, assets/proof/696faa9b4a646454f9c6e433-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Group chat with Dr. Hasia: &quot;I think I&#x27;ll be on 100k by the end of the week&quot;" loading="lazy" decoding="async" />
+              </li>
+              <li class="tier-item is-extra">
+                <p class="tier-cap">34.2K views in 30 days</p>
+                <img src="assets/proof/696faa9b7b1aed22ad237b5e-540.webp" srcset="assets/proof/696faa9b7b1aed22ad237b5e-360.webp 360w, assets/proof/696faa9b7b1aed22ad237b5e-540.webp 540w, assets/proof/696faa9b7b1aed22ad237b5e-720.webp 720w, assets/proof/696faa9b7b1aed22ad237b5e-1318.webp 1318w" sizes="(min-width: 900px) 245px, (min-width: 600px) 31vw, 45vw" width="1318" height="2650" alt="Group chat congratulating Biljana Markova, with her Instagram profile and recent reels" loading="lazy" decoding="async" />
+              </li>
+            </ul>
+            <div class="tier-more">
+              <button type="button" class="tier-more-btn" aria-controls="tier-below-grid" aria-expanded="false">Show all 9 below-average results</button>
+            </div>
+          </section>
+        </details>
       </div>
     </section>
 
@@ -1278,18 +1350,22 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-row">
-        <img class="lockup" src="assets/adamax-lockup-on-dark.webp" alt="Adamax Studios" width="480" height="160" loading="lazy" />
-        <nav class="footer-links" aria-label="Legal">
-          <a href="/privacy">Privacy policy</a>
-          <a href="/terms">Terms of service</a>
-          <a href="/results-disclaimer">Results disclaimer</a>
-        </nav>
-      </div>
-      <p class="caption">&copy; <span class="js-year">2026</span> Adamax Studios. All rights reserved.</p>
-      <p class="legal">This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Facebook in any way. Facebook is a trademark of Meta Platforms, Inc.</p>
+      <img class="lockup" src="assets/adamax-lockup-on-dark.webp" alt="Adamax Studios" width="480" height="160" loading="lazy" />
+      <a href="#qualify" class="btn btn-primary" data-scroll-to="qualify">
+        See if my practice qualifies
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+      </a>
+      <p class="legal">&copy; <span class="js-year">2026</span> Adamax Studios. <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/results-disclaimer">Results disclaimer</a>. This site is not part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Facebook in any way. Facebook is a trademark of Meta Platforms, Inc.</p>
     </div>
   </footer>
+
+  <!-- Sticky CTA (phones only): shown once the hero is scrolled past, hidden near the end card and footer -->
+  <div class="sticky-cta" id="stickyCta" hidden>
+    <a href="#qualify" class="btn btn-primary" data-scroll-to="qualify">
+      See if my practice qualifies
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
 
   <script>
   // Always start at the top, so GHL never lands visitors on the #qualify anchor.
@@ -1315,21 +1391,75 @@
       var target = document.getElementById(link.getAttribute('data-scroll-to'));
       if (!target) return;
       e.preventDefault();
+      var acc = target.closest('details');
+      if (acc) acc.open = true;   // e.g. the "Below-average results" jump link
       target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     });
 
     /* ── More results: "Show all" reveals the rest of a group ── */
-    document.querySelectorAll('.tier-more-btn').forEach(function (btn) {
+    document.querySelectorAll('.tier-more-btn[aria-controls^="tier-"]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var grid = document.getElementById(btn.getAttribute('aria-controls'));
-        var first = grid.querySelector('.tier-item[hidden]');
-        grid.querySelectorAll('.tier-item[hidden]').forEach(function (li) { li.hidden = false; });
+        var first = Array.prototype.find.call(grid.children, function (li) { return getComputedStyle(li).display === 'none'; });
         grid.classList.remove('is-collapsed');
         btn.setAttribute('aria-expanded', 'true');
         btn.parentElement.hidden = true;
         if (first) { first.setAttribute('tabindex', '-1'); first.focus({ preventScroll: true }); }
       });
     });
+
+    /* ── Reach tiles on phones: "Show all" opens the 2-column grid ── */
+    var reachMore = document.getElementById('reachMore');
+    reachMore.addEventListener('click', function () {
+      document.getElementById('carousel').classList.add('is-open');
+      reachMore.setAttribute('aria-expanded', 'true');
+    });
+
+    /* ── Client videos: load Wistia only when the row nears the viewport ── */
+    var stories = document.getElementById('stories');
+    var wistiaLoaded = false;
+    function loadWistia() {
+      if (wistiaLoaded) return;
+      wistiaLoaded = true;
+      var lib = document.createElement('script');
+      lib.src = 'https://fast.wistia.com/player.js';
+      lib.async = true;
+      document.head.appendChild(lib);
+      stories.querySelectorAll('wistia-player[media-id]').forEach(function (w) {
+        var m = document.createElement('script');
+        m.type = 'module';
+        m.src = 'https://fast.wistia.com/embed/' + w.getAttribute('media-id') + '.js';
+        document.head.appendChild(m);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries, obs) {
+        if (entries[0].isIntersecting) { loadWistia(); obs.disconnect(); }
+      }, { rootMargin: '600px 0px' }).observe(stories);
+    } else {
+      loadWistia();
+    }
+
+    /* ── Sticky CTA (phones): visible after the hero, hidden near the end card / footer ── */
+    var sticky = document.getElementById('stickyCta');
+    if ('IntersectionObserver' in window) {
+      var seen = { hero: true, end: false };
+      var update = function () { sticky.hidden = seen.hero || seen.end; };
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.target.classList.contains('hero')) seen.hero = en.isIntersecting;
+          else seen.end = en.isIntersecting || (en.target.classList.contains('end-card') && en.boundingClientRect.top < 0);
+        });
+        update();
+      }).observe(document.querySelector('.hero'));
+      var endObs = new IntersectionObserver(function () {
+        var ec = document.querySelector('.end-card').getBoundingClientRect();
+        seen.end = ec.top < innerHeight;
+        update();
+      });
+      endObs.observe(document.querySelector('.end-card'));
+      endObs.observe(document.querySelector('.site-footer'));
+    }
 
     /* ── Results carousel ──
        One set of images scrolls left; when the first image is fully out of view it
@@ -1339,10 +1469,12 @@
     var SPEED = 45;              // px per second
     var offset = 0, last = 0, hovering = false, onscreen = true;
 
+    var phone = window.matchMedia('(max-width: 759px)');   // phones get a static grid instead
+
     function stepCarousel(now) {
       var dt = last ? Math.min(now - last, 100) / 1000 : 0;
       last = now;
-      if (!hovering && onscreen) {
+      if (!hovering && onscreen && !phone.matches) {
         offset -= SPEED * dt;
         var first = track.firstElementChild;
         var span = first.getBoundingClientRect().width + parseFloat(getComputedStyle(first).marginRight);
