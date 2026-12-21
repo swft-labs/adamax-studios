@@ -2,7 +2,7 @@
 
 A single landing page, styled to the Adamax Studios Brand Kit v1.0:
 
-- **`index.html`**: the page. Hero with the ROAS qualification form → results carousel → case studies → FAQ → proof grid → end card.
+- **`index.html`**: the page. Hero ("We make you the most known doctor in your city.") with the GoHighLevel booking calendar → The Known Doctor System (hook line, three moves: Plan / Produce / Compound, payoff line) → Doctor results (follower-growth carousel) → client video case studies → FAQ → every result, sorted → end card.
 - **`assets/`**: everything the page loads, self-hosted (no GHL CDN or Google Fonts):
   - logo files resized for the web from the brand kit originals (table below),
   - `fonts/`: Krona One and Manrope (latin subset, woff2, SIL Open Font License), preloaded,
@@ -50,7 +50,7 @@ CSS and JS are inline; images load from `assets/` (relative paths).
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-The qualification form is a ROASForm embed, so it needs a network connection to render locally.
+The booking calendar is a GoHighLevel embed, so it needs a network connection to render locally.
 
 ## Brand rules applied
 
@@ -65,6 +65,18 @@ The qualification form is a ROASForm embed, so it needs a network connection to 
 - **Carousel images:** the `<img class="carousel-item">` tags inside `#carouselTrack`. Each needs its `results/` WebP widths, `width`/`height` and `alt`.
 - **More results:** three groups (`#tier-winners`, `#tier-average`, `#tier-below`), the same grouping and captions as `/client-results`. Each `.tier-item` has a caption (`.tier-cap`) and its `proof/` image; items after the first 8 in a group start `hidden` and a "Show all" button reveals them.
 - **Client stories:** the three `.story` cards (text beside a video). Each has a headline, one line and three stat chips; wrap the number in a chip in `<strong>` to colour it. The videos are vertical Wistia embeds (Julie `megoi5w99b`, Rohit `8wc3lrrvha`, Mahreen `hvuuhgtrkx`) pinned in a 9:16 box; `player.js` is loaded once above the cards.
-- **Form:** the ROASForm embed in the hero, inside `#qualify` (every "See if my practice qualifies" button scrolls there) (form ID `924236-f7060d-0db987`), inline at 600px with `fullScreen: true`: once a visitor answers the first question it takes over the screen, and its × returns them to the same spot on the page with their progress kept. Its colours and theme are set in the ROASForm dashboard.
-- **FAQ:** the six `<details>` items in the FAQ section. Only the first is open by default (`<details open>`); each question toggles its answer.
+- **Booking calendar:** the GoHighLevel calendar (`XDfbRsdGvqIMZ6dmHaIG`) in the hero, inside `#qualify` (every "See if my practice qualifies" button scrolls there). `form_embed.js` sizes the iframe; `.calendar-panel` reserves its settled height (790px from 1080px wide, 1,800px below) so loading causes no layout shift.
+- **FAQ:** the `<details>` items in the FAQ section. Only the first is open by default (`<details open>`). Answers are `.lines` blocks, one sentence per `<span class="ln">`, max 4 lines on a phone.
 - Every CTA uses `data-scroll-to="qualify"`. One delegated click handler smooth-scrolls to the form without adding a `#hash` to the URL.
+
+## Mobile rules (phones, under 760px)
+
+- Single column; body copy 16px at 1.6 line height; one sentence per line (`.lines` / `.ln`).
+- The Known Doctor System moves stack with hairline dividers (three columns on desktop, no card boxes).
+- Section spacing is 90px (64px + 40%).
+- Follower-growth carousel becomes a static 2-column grid of 4 with "Show all 7" (the marquee still runs on desktop).
+- Client videos are a swipe row, one card at a time. Wistia's scripts load only when the row is within 600px of the viewport.
+- "Every result, sorted" shows 6 screenshots per group (8 on desktop) with "Show all"; screenshots are capped at half the screen height. "Below-average results" is inside a collapsed `<details>` ("See results that underperformed too"); its jump link opens it.
+- A sticky "See if my practice qualifies" bar slides up once the hero (calendar) is scrolled past and slides away near the end card and footer (no transition with reduced motion).
+- Close: the end card has the only bottom CTA; the footer is logo, a row of legal links and the disclaimer. Buttons are solid (no light sweep).
+- Case-study Wistia players stay hidden over their thumbnail (`.story-media` background) until `api-ready`, so loading causes no layout shift.
