@@ -63,7 +63,7 @@ The qualification form is a ROASForm embed, so it needs a network connection to 
 ## Editing content
 
 - **Carousel images:** the `<img class="carousel-item">` tags inside `#carouselTrack`. Each needs its `results/` WebP widths, `width`/`height` and `alt`.
-- **Proof grid images:** the `.proof-item` blocks inside `#proofGrid`, the same pattern with `proof/` widths.
+- **More results:** three groups (`#tier-winners`, `#tier-average`, `#tier-below`), the same grouping and captions as `/client-results`. Each `.tier-item` has a caption (`.tier-cap`) and its `proof/` image; items after the first 8 in a group start `hidden` and a "Show all" button reveals them.
 - **Client stories:** the three `.story` cards (text beside a video). Each has a headline, one line and three stat chips; wrap the number in a chip in `<strong>` to colour it. The videos are vertical Wistia embeds (Julie `megoi5w99b`, Rohit `8wc3lrrvha`, Mahreen `hvuuhgtrkx`) pinned in a 9:16 box; `player.js` is loaded once above the cards.
 - **Form:** the ROASForm embed in the hero, inside `#qualify` (every "See if my practice qualifies" button scrolls there) (form ID `924236-f7060d-0db987`), inline at 600px with `fullScreen: true`: once a visitor answers the first question it takes over the screen, and its × returns them to the same spot on the page with their progress kept. Its colours and theme are set in the ROASForm dashboard.
 - **FAQ:** the six `<details>` items in the FAQ section. Only the first is open by default (`<details open>`); each question toggles its answer.
