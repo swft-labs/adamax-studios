@@ -2,7 +2,7 @@
 
 A single landing page, styled to the Adamax Studios Brand Kit v1.0:
 
-- **`index.html`**: the page. Hero ("We make you the most known doctor in your city.") with the GoHighLevel booking calendar → The Known Doctor System (hook line, three moves: Plan / Produce / Compound, payoff line) → Doctor results (follower-growth carousel) → client video case studies → FAQ → every result, sorted → end card.
+- **`index.html`**: the page. Hero ("We make you the most known doctor in your city.") with the GoHighLevel booking calendar → client video case studies → Doctor results (follower-growth carousel) → FAQ → every result, sorted → end card.
 - **`assets/`**: everything the page loads, self-hosted (no GHL CDN or Google Fonts):
   - logo files resized for the web from the brand kit originals (table below),
   - `fonts/`: Krona One and Manrope (latin subset, woff2, SIL Open Font License), preloaded,
@@ -72,7 +72,6 @@ The booking calendar is a GoHighLevel embed, so it needs a network connection to
 ## Mobile rules (phones, under 760px)
 
 - Single column; body copy 16px at 1.6 line height. Where a sentence is put on its own line with `<br>`, keep a space before the `<br>` so copied / screen-read text doesn't run sentences together.
-- The Known Doctor System moves stack with hairline dividers (three columns on desktop, no card boxes).
 - Section spacing is 90px (64px + 40%).
 - Follower-growth carousel becomes a static 2-column grid of 4 with "Show all 7" (the marquee still runs on desktop).
 - Client videos are a swipe row, one card at a time. Wistia's scripts load only when the row is within 600px of the viewport.

@@ -313,62 +313,6 @@
     .hero-form { margin-top: var(--s2); scroll-margin-top: var(--s3); }
 
     /* ── The Known Doctor System ── */
-    .system h2 { margin-bottom: var(--s4); }
-
-    /* The hook: the one idea the section hangs on */
-    .system-hook {
-      max-width: 34ch;
-      font-weight: 700;
-      font-size: clamp(22px, 3vw, 32px);
-      line-height: 1.3;
-      color: var(--ink);
-    }
-
-    .system-hook .accent, .system-punch .accent { color: var(--sky); }
-
-    /* Three moves: one word each, columns split by hairlines (no boxes) */
-    .moves {
-      list-style: none;
-      display: grid;
-      margin-top: var(--s6);
-      border-top: 1px solid var(--hairline);
-    }
-
-    .move { padding: var(--s4) 0; border-bottom: 1px solid var(--hairline); }
-
-    @media (min-width: 760px) {
-      .moves { grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--hairline); }
-      .move { padding: var(--s5) var(--s4); border-bottom: 0; }
-      .move:first-child { padding-left: 0; }
-      .move:last-child { padding-right: 0; }
-      .move + .move { border-left: 1px solid var(--hairline); }
-    }
-
-    .move-num { display: block; font-family: var(--display); font-size: 13px; line-height: 18px; color: var(--sky); }
-
-    .move-word {
-      margin: var(--s2) 0 var(--s2);
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(24px, 2.6vw, 30px);
-      line-height: 1.2;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .move p { max-width: 34ch; font-size: 16px; line-height: 1.6; color: var(--ink-muted); }
-
-    /* Payoff: the contrast, then the line to remember */
-    .system-payoff { margin-top: var(--s6); max-width: 44ch; }
-    .system-close { font-size: 17px; line-height: 1.6; color: var(--ink-muted); }
-
-    .system-punch {
-      margin-top: var(--s3);
-      font-weight: 700;
-      font-size: clamp(22px, 2.6vw, 28px);
-      line-height: 1.3;
-      color: var(--ink);
-    }
 
 
 
@@ -808,7 +752,7 @@
     /* ── Phones: single column, 16px+ body copy at 1.6 line height ── */
     @media (max-width: 759px) {
       body { font-size: 16px; line-height: 1.6; }
-      .lead, .faq details p, .story-sub, .system-close { font-size: 16px; line-height: 1.6; }
+      .lead, .faq details p, .story-sub { font-size: 16px; line-height: 1.6; }
 
       /* reach tiles: static 2-column grid (no carousel), 4 until "Show all" */
       .carousel { overflow: visible; min-height: 0; -webkit-mask-image: none; mask-image: none; }
@@ -888,64 +832,6 @@
       </div>
     </section>
 
-    <!-- Mechanism: the Known Doctor System -->
-    <section class="section system" aria-labelledby="system-title">
-      <div class="container">
-        <p class="eyebrow">How it works</p>
-        <h2 id="system-title">The Known Doctor System</h2>
-        <p class="system-hook">Patients don&rsquo;t go to the best doctor. <br>They go to the doctor they <span class="accent">trust</span>.</p>
-
-        <ol class="moves">
-          <li class="move">
-            <span class="move-num">01</span>
-            <h3 class="move-word">Plan</h3>
-            <p>Your strategy, built from what&rsquo;s worked for 1,200+ doctors.</p>
-          </li>
-          <li class="move">
-            <span class="move-num">02</span>
-            <h3 class="move-word">Produce</h3>
-            <p>We script, film, edit, caption and post. You give about 60 minutes a month.</p>
-          </li>
-          <li class="move">
-            <span class="move-num">03</span>
-            <h3 class="move-word">Compound</h3>
-            <p>Every video stacks trust, until patients call you instead of searching.</p>
-          </li>
-        </ol>
-
-        <div class="system-payoff">
-          <p class="system-close">Meanwhile, every telehealth clinic and pill mill near you runs the same faceless ads.</p>
-          <p class="system-punch">You become the only doctor in your city they feel like they <span class="accent">already know</span>.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Doctor results: follower-growth carousel -->
-    <section class="section" aria-labelledby="results-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Results</p>
-          <h2 id="results-title">Doctor results</h2>
-          <p class="lead">A few of the 1,200+ doctors we've worked with.</p>
-        </div>
-
-        <div class="carousel" id="carousel">
-          <div class="carousel-track" id="carouselTrack">
-            <img class="carousel-item" src="assets/results/69df93e380b446d0fbafb024-480.webp" srcset="assets/results/69df93e380b446d0fbafb024-300.webp 300w, assets/results/69df93e380b446d0fbafb024-480.webp 480w, assets/results/69df93e380b446d0fbafb024-720.webp 720w, assets/results/69df93e380b446d0fbafb024-900.webp 900w, assets/results/69df93e380b446d0fbafb024-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 11K to 296K followers, +340M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e32b7a6ecd79c9509f-480.webp" srcset="assets/results/69df93e32b7a6ecd79c9509f-300.webp 300w, assets/results/69df93e32b7a6ecd79c9509f-480.webp 480w, assets/results/69df93e32b7a6ecd79c9509f-720.webp 720w, assets/results/69df93e32b7a6ecd79c9509f-900.webp 900w, assets/results/69df93e32b7a6ecd79c9509f-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 54K to 296K followers, +280M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e3db7c222f7150d194-480.webp" srcset="assets/results/69df93e3db7c222f7150d194-300.webp 300w, assets/results/69df93e3db7c222f7150d194-480.webp 480w, assets/results/69df93e3db7c222f7150d194-720.webp 720w, assets/results/69df93e3db7c222f7150d194-900.webp 900w, assets/results/69df93e3db7c222f7150d194-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 234K to 463K followers, +510M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e327c94c7e4e59e77c-480.webp" srcset="assets/results/69df93e327c94c7e4e59e77c-300.webp 300w, assets/results/69df93e327c94c7e4e59e77c-480.webp 480w, assets/results/69df93e327c94c7e4e59e77c-720.webp 720w, assets/results/69df93e327c94c7e4e59e77c-900.webp 900w, assets/results/69df93e327c94c7e4e59e77c-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 0 to 142K followers, +240M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e306cfeed5500fbe2f-480.webp" srcset="assets/results/69df93e306cfeed5500fbe2f-300.webp 300w, assets/results/69df93e306cfeed5500fbe2f-480.webp 480w, assets/results/69df93e306cfeed5500fbe2f-720.webp 720w, assets/results/69df93e306cfeed5500fbe2f-900.webp 900w, assets/results/69df93e306cfeed5500fbe2f-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 0 to 1.4M followers, +850M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e3acdf45d673debf39-480.webp" srcset="assets/results/69df93e3acdf45d673debf39-300.webp 300w, assets/results/69df93e3acdf45d673debf39-480.webp 480w, assets/results/69df93e3acdf45d673debf39-720.webp 720w, assets/results/69df93e3acdf45d673debf39-900.webp 900w, assets/results/69df93e3acdf45d673debf39-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 30K to 664K followers, +560M views" loading="lazy" decoding="async" />
-            <img class="carousel-item" src="assets/results/69df93e32b7a6ecd79c9509e-480.webp" srcset="assets/results/69df93e32b7a6ecd79c9509e-300.webp 300w, assets/results/69df93e32b7a6ecd79c9509e-480.webp 480w, assets/results/69df93e32b7a6ecd79c9509e-720.webp 720w, assets/results/69df93e32b7a6ecd79c9509e-900.webp 900w, assets/results/69df93e32b7a6ecd79c9509e-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 780 to 223K followers, +310M views" loading="lazy" decoding="async" />
-          </div>
-        </div>
-        <div class="reach-more">
-          <button type="button" class="tier-more-btn" id="reachMore" aria-controls="carousel" aria-expanded="false">Show all 7 doctor results</button>
-        </div>
-      </div>
-    </section>
-
     <!-- Case studies -->
     <section class="section" aria-labelledby="stories-title">
       <div class="container">
@@ -1013,6 +899,32 @@
             See if my practice qualifies
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Doctor results: follower-growth carousel -->
+    <section class="section" aria-labelledby="results-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Results</p>
+          <h2 id="results-title">Doctor results</h2>
+          <p class="lead">A few of the 1,200+ doctors we've worked with.</p>
+        </div>
+
+        <div class="carousel" id="carousel">
+          <div class="carousel-track" id="carouselTrack">
+            <img class="carousel-item" src="assets/results/69df93e380b446d0fbafb024-480.webp" srcset="assets/results/69df93e380b446d0fbafb024-300.webp 300w, assets/results/69df93e380b446d0fbafb024-480.webp 480w, assets/results/69df93e380b446d0fbafb024-720.webp 720w, assets/results/69df93e380b446d0fbafb024-900.webp 900w, assets/results/69df93e380b446d0fbafb024-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 11K to 296K followers, +340M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e32b7a6ecd79c9509f-480.webp" srcset="assets/results/69df93e32b7a6ecd79c9509f-300.webp 300w, assets/results/69df93e32b7a6ecd79c9509f-480.webp 480w, assets/results/69df93e32b7a6ecd79c9509f-720.webp 720w, assets/results/69df93e32b7a6ecd79c9509f-900.webp 900w, assets/results/69df93e32b7a6ecd79c9509f-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 54K to 296K followers, +280M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e3db7c222f7150d194-480.webp" srcset="assets/results/69df93e3db7c222f7150d194-300.webp 300w, assets/results/69df93e3db7c222f7150d194-480.webp 480w, assets/results/69df93e3db7c222f7150d194-720.webp 720w, assets/results/69df93e3db7c222f7150d194-900.webp 900w, assets/results/69df93e3db7c222f7150d194-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 234K to 463K followers, +510M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e327c94c7e4e59e77c-480.webp" srcset="assets/results/69df93e327c94c7e4e59e77c-300.webp 300w, assets/results/69df93e327c94c7e4e59e77c-480.webp 480w, assets/results/69df93e327c94c7e4e59e77c-720.webp 720w, assets/results/69df93e327c94c7e4e59e77c-900.webp 900w, assets/results/69df93e327c94c7e4e59e77c-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 0 to 142K followers, +240M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e306cfeed5500fbe2f-480.webp" srcset="assets/results/69df93e306cfeed5500fbe2f-300.webp 300w, assets/results/69df93e306cfeed5500fbe2f-480.webp 480w, assets/results/69df93e306cfeed5500fbe2f-720.webp 720w, assets/results/69df93e306cfeed5500fbe2f-900.webp 900w, assets/results/69df93e306cfeed5500fbe2f-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 0 to 1.4M followers, +850M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e3acdf45d673debf39-480.webp" srcset="assets/results/69df93e3acdf45d673debf39-300.webp 300w, assets/results/69df93e3acdf45d673debf39-480.webp 480w, assets/results/69df93e3acdf45d673debf39-720.webp 720w, assets/results/69df93e3acdf45d673debf39-900.webp 900w, assets/results/69df93e3acdf45d673debf39-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 30K to 664K followers, +560M views" loading="lazy" decoding="async" />
+            <img class="carousel-item" src="assets/results/69df93e32b7a6ecd79c9509e-480.webp" srcset="assets/results/69df93e32b7a6ecd79c9509e-300.webp 300w, assets/results/69df93e32b7a6ecd79c9509e-480.webp 480w, assets/results/69df93e32b7a6ecd79c9509e-720.webp 720w, assets/results/69df93e32b7a6ecd79c9509e-900.webp 900w, assets/results/69df93e32b7a6ecd79c9509e-1080.webp 1080w" sizes="(min-width: 760px) 240px, 45vw" width="1080" height="1080" alt="Doctor result: from 780 to 223K followers, +310M views" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <div class="reach-more">
+          <button type="button" class="tier-more-btn" id="reachMore" aria-controls="carousel" aria-expanded="false">Show all 7 doctor results</button>
         </div>
       </div>
     </section>
