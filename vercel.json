@@ -10,5 +10,16 @@
       "destination": "/follow-up-booking-call-page",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/ghl/appointment.js": {
+      "maxDuration": 30
+    },
+    "api/ev/booking.js": {
+      "maxDuration": 15
+    },
+    "api/ev/page.js": {
+      "maxDuration": 15
+    }
+  }
 }

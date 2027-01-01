@@ -1,0 +1,8 @@
+{
+  "name": "adamax-viral-audit",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
